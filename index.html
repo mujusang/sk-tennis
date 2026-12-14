@@ -5,10 +5,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a1a12">
-<title>부곡 SK 테니스 · 월례회 기록장</title>
-<meta name="description" content="부곡 SK 테니스 클럽 월례회 대진·점수·순위·개인 전적을 누구나 열람하고, 회장단은 PIN으로 기록하는 공개 기록장입니다.">
-<meta property="og:title" content="부곡 SK 테니스 · 월례회 기록장">
-<meta property="og:description" content="월례회 대진표·점수·조별 순위·청백전 스코어·개인 누적 전적을 링크 하나로.">
+<title>부곡 SK 테니스 · 클럽 운영 플랫폼</title>
+<meta name="description" content="부곡 SK 테니스클럽 월례회 대진·점수·순위, 회비 납부와 금전출납부, 회칙·회의록까지 링크 하나로. 누구나 열람하고 회장단은 PIN으로 기록합니다.">
+<meta property="og:title" content="부곡 SK 테니스 · 클럽 운영 플랫폼">
+<meta property="og:description" content="월례회 대진·점수·순위, 회비·금전출납부, 회칙·회의록·연말 결산서까지 링크 하나로.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://mujusang.github.io/sk-tennis/">
@@ -489,13 +489,13 @@ h1,h2,h3,h4,p{margin:0}
 /* tabbar */
 .tabbar{
   position:fixed;left:0;right:0;bottom:0;z-index:40;
-  display:grid;grid-template-columns:repeat(4,1fr);
-  padding:6px 8px calc(4px + env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:repeat(6,1fr);
+  padding:6px 6px calc(4px + env(safe-area-inset-bottom));
   background:var(--tab);border-top:1px solid var(--line);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
 }
-.tab{display:grid;justify-items:center;gap:2px;padding:7px 0 5px;color:var(--ink3);font-size:10.5px;letter-spacing:.02em}
-.tab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tab{display:grid;justify-items:center;gap:2px;padding:7px 0 5px;color:var(--ink3);font-size:10px;letter-spacing:.01em}
+.tab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tab.on{color:var(--ink);font-weight:700}
 .tab.on svg{stroke:var(--court)}
 @media (prefers-color-scheme: dark){ .tab.on svg{stroke:var(--lime)} }
@@ -530,6 +530,122 @@ h1,h2,h3,h4,p{margin:0}
 /* footer */
 .foot{margin:26px 4px 0;text-align:center;font-size:11.5px;color:var(--ink3);line-height:1.7}
 .foot button{text-decoration:underline;text-underline-offset:3px;color:var(--ink2)}
+
+/* ---------- 코트 퀵 ---------- */
+.quick{display:grid;grid-template-columns:.92fr 1.3fr .92fr;gap:7px;margin-bottom:10px}
+.qbtn{display:grid;gap:0;justify-items:start;padding:9px 11px;border-radius:14px;background:var(--panel);
+  border:1px solid var(--line);box-shadow:var(--shadow);text-align:left;min-width:0}
+.qbtn small{font-size:10px;color:var(--ink3);letter-spacing:.02em}
+.qbtn b{font-size:15.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.qbtn b.num{font-size:12.5px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.qbtn .pm{font-size:10px;color:var(--ink3)}
+.qbtn.accent{background:rgba(198,227,60,.16);border-color:rgba(150,180,20,.4)}
+
+/* ---------- RSVP ---------- */
+.rsvp{margin-bottom:12px}
+.rsvp .rtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rsvp h3{font-size:14px}
+.rsvp .cnt{font-size:12px;color:var(--ink3)}
+.rsvp .bars{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--line);margin-top:8px}
+.rsvp .bars i{display:block;height:100%}
+.rsvp .bars .y{background:var(--lime)}
+.rsvp .bars .n{background:rgba(191,59,40,.45)}
+
+/* ---------- money ---------- */
+.mhero{border-radius:20px;padding:15px 16px;background:linear-gradient(155deg,#123a2b 0%,#0d2b3f 70%);color:#eef6e8;box-shadow:var(--shadow-2)}
+.mhero .k{font-size:11px;letter-spacing:.08em;color:#b9cfbf}
+.mhero .bal{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:2px 0 8px}
+.mhero .bal small{font-size:15px;font-weight:600;margin-left:2px;color:#cfe3c8}
+.mhero .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid rgba(255,255,255,.14);padding-top:9px}
+.mhero .two div{display:grid;gap:0}
+.mhero .two b{font-size:15px}
+.mhero .two span{font-size:10.5px;color:#a9c1b0}
+.mhero .ok{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:#dff58a;background:rgba(213,239,74,.14);
+  border:1px solid rgba(213,239,74,.3);border-radius:999px;padding:2px 8px;margin-top:8px}
+.subnav{display:flex;gap:6px;overflow-x:auto;margin:12px 0 10px;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.subnav .chip{flex:0 0 auto}
+.mrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;width:100%;text-align:left;
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 13px;margin-bottom:7px;box-shadow:var(--shadow)}
+.mrow .n{min-width:0}
+.mrow .n b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow .n span{font-size:11px;color:var(--ink3)}
+.mrow .r{display:grid;justify-items:end;gap:1px}
+.mrow .r b{font-size:13.5px}
+.mrow .r span{font-size:10.5px;color:var(--ink3)}
+.mrow.warn{border-color:rgba(191,59,40,.3);background:rgba(191,59,40,.04)}
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--ink2)}
+.tag.warn{background:rgba(191,59,40,.1);border-color:rgba(191,59,40,.25);color:var(--danger)}
+.tag.ok{background:rgba(47,127,93,.12);border-color:rgba(47,127,93,.25);color:var(--court)}
+.tag.res{background:rgba(120,140,130,.16);color:var(--ink2);border-color:transparent}
+.dsum{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0 4px}
+.dsum div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.dsum span{display:block;font-size:10px;color:var(--ink3)}
+.dsum b{font-size:14.5px}
+.dgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:8px}
+.dc{position:relative;display:grid;justify-items:center;gap:0;padding:6px 0 5px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);font-size:11.5px;color:var(--ink3)}
+.dc b{font-size:12.5px;font-weight:700}
+.dc.paid{background:rgba(198,227,60,.3);border-color:rgba(150,180,20,.5);color:var(--lime-ink)}
+.dc.unpaid{background:rgba(191,59,40,.1);border-color:rgba(191,59,40,.28);color:var(--danger)}
+.dc.exempt{background:repeating-linear-gradient(135deg,var(--panel2),var(--panel2) 4px,rgba(0,0,0,.03) 4px,rgba(0,0,0,.03) 8px);color:var(--ink3)}
+.dc .amt{font-size:9px;line-height:1.1;color:var(--ink2)}
+.lgdate{display:flex;align-items:center;gap:8px;margin:12px 2px 6px;font-size:11.5px;letter-spacing:.06em;color:var(--ink3);text-transform:uppercase}
+.lgdate i{flex:1;height:1px;background:var(--line);display:block}
+.lrow{display:grid;grid-template-columns:1fr auto;gap:8px;width:100%;text-align:left;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:6px;box-shadow:var(--shadow)}
+.lrow .d{display:flex;align-items:center;gap:6px;font-size:13.5px;min-width:0}
+.lrow .d span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow .m{display:grid;justify-items:end}
+.lrow .m b{font-size:14px;white-space:nowrap}
+.lrow .m b.in{color:#2c7a4b}
+.lrow .m b.out{color:var(--danger)}
+.lrow .m span{font-size:10px;color:var(--ink3)}
+.lrow .acc{font-size:10px;font-weight:700;color:var(--ink2);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;flex:0 0 auto}
+.thumb{width:100%;max-height:260px;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:var(--panel2);margin-top:8px}
+.cam{display:grid;place-items:center;gap:6px;padding:18px 12px;border-radius:14px;border:1.5px dashed var(--line);background:var(--panel2);text-align:center}
+.cam b{font-size:13.5px}.cam span{font-size:11.5px;color:var(--ink3)}
+.hall{display:grid;gap:8px}
+.hcard{display:grid;grid-template-columns:1fr auto;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px 12px;box-shadow:var(--shadow)}
+.hcard b{font-size:13.5px}
+.hcard span{font-size:11px;color:var(--ink3)}
+.hcard .am{font-size:14px;font-weight:700;text-align:right;white-space:nowrap}
+.rep{background:#fff;color:#0c2118;border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px}
+@media (prefers-color-scheme: dark){ .rep{background:#fff;color:#0c2118} .rep .tbl th{border-color:#ddd!important} .rep .tbl td{border-color:#eee!important} }
+.rep h1{font-size:17px;letter-spacing:-.01em;text-align:center;margin-bottom:2px}
+.rep .sub{text-align:center;font-size:11px;color:#5b6b60;margin-bottom:12px}
+.rep h2{font-size:12.5px;margin:14px 0 6px;padding-bottom:3px;border-bottom:1.5px solid #0c2118}
+.rep table{width:100%;border-collapse:collapse;font-size:11px}
+.rep th,.rep td{border:1px solid #ddd;padding:4px 5px;text-align:center}
+.rep th{background:#f2f4ec;font-weight:600}
+.rep td.l{text-align:left}
+.rep td.r{text-align:right}
+.rep td.mi{color:#b23a28;font-weight:700;background:#fbeeea}
+.rep .tot{background:#f7f9f0;font-weight:700}
+.rep .note{font-size:10px;color:#5b6b60;margin-top:8px;line-height:1.6}
+.rep .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.rep table.dt{min-width:500px}
+.rep table.dt th,.rep table.dt td{padding:3px 2px;font-size:10px}
+.rep table.dt td.l{white-space:nowrap;font-size:10.5px}
+.docbody{white-space:pre-wrap;font-size:13px;line-height:1.68;word-break:keep-all;margin-top:8px;color:var(--ink)}
+@media print{
+  .topbar,.tabbar,.toast,.mroot,.noprint{display:none!important}
+  body.docprint .shell,body.docprint .topbar,body.docprint .tabbar{display:none!important}
+  body.docprint .mroot{position:static;display:block!important;background:none}
+  body.docprint .scrim,body.docprint .grab,body.docprint .x,body.docprint .mfoot,body.docprint .mkick{display:none!important}
+  body.docprint .sheet{max-width:none;max-height:none;overflow:visible;box-shadow:none;border-radius:0;padding:0}
+  body.docprint .docbody{font-size:12.5px;line-height:1.7}
+  body{background:#fff}
+  .shell{padding:0;max-width:none}
+  .rep{border:0;border-radius:0;padding:0}
+  .rep h2{break-after:avoid}
+  .rep .scroll{overflow:visible;max-width:none}
+  .rep table.dt{min-width:0;width:100%}
+  .rep table th,.rep table td{padding:2px 4px;font-size:9.5px;line-height:1.2}
+  .rep table.dt th,.rep table.dt td{padding:1px 1px;font-size:9px;line-height:1.15}
+  .rep h1{font-size:16px}
+  .rep .sub{margin-bottom:8px}
+  .rep h2{margin:9px 0 4px}
+  @page{margin:10mm}
+}
 </style>
 </head>
 <body>
@@ -574,7 +690,17 @@ var S = {
   peopleSort: 'rate',
   loaded: false,
   offline: false,
-  admin_mode: 'pin'
+  admin_mode: 'pin',
+  dues: { year: 0, members: [] },
+  ledger: { rows: [], summary: { income: {}, expense: {}, income_total: 0, expense_total: 0, balance: 0 } },
+  donations: [],
+  docs: [],
+  maint: [],
+  rsvp: { target: '', label: '', rows: [], going: 0, absent: 0 },
+  facility: {},
+  accounts: [],
+  moneyTab: 'dues',
+  duesFilter: 'all'
 };
 var A = { admin: false, pin: '', busy: false };
 /* admin_mode: 'open' = PIN 없이 누구나 기록, 'pin' = 회장단 PIN 필요 */
@@ -658,6 +784,14 @@ function toast(msg){
   if(toastTimer) clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ t.hidden = true; }, 2800);
 }
+function copyText(text, done){
+  text = String(text || '');
+  if(!text){ toast('복사할 내용이 없습니다'); return; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast(done || '복사했습니다'); },
+      function(){ prompt('아래 내용을 복사해 주세요', text); });
+  } else { prompt('아래 내용을 복사해 주세요', text); }
+}
 
 /* ── 서버 ─────────────────────────────────────────────────────── */
 function headers(extra){
@@ -673,6 +807,14 @@ function applyState(j){
   if(j.members) S.members = j.members;
   if(j.sessions) S.sessions = j.sessions;
   if(j.stats) S.stats = j.stats;
+  if(j.dues) S.dues = j.dues;
+  if(j.ledger) S.ledger = j.ledger;
+  if(j.donations) S.donations = j.donations;
+  if(j.docs) S.docs = j.docs;
+  if(j.maint) S.maint = j.maint;
+  if(j.rsvp) S.rsvp = j.rsvp;
+  if(j.facility) S.facility = j.facility;
+  if(j.accounts) S.accounts = j.accounts;
   if(Object.prototype.hasOwnProperty.call(j, 'current')) S.current = j.current;
   if(j.today) S.today = j.today;
   if(Array.isArray(j.sessions)) S.loaded = true;
@@ -807,11 +949,13 @@ var ICON = {
   today: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M5.6 8.4c4.4.6 7.9 4.1 8.5 8.5M18.4 15.6c-4.4-.6-7.9-4.1-8.5-8.5"/></svg>',
   history: '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18.5" cy="18" r="2.2"/></svg>',
   people: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.7-3.6 3.6-5.6 7-5.6s6.3 2 7 5.6"/></svg>',
-  roster: '<svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.6-3.1 3-4.8 5.5-4.8s4.9 1.7 5.5 4.8"/><path d="M16.5 6.5a4 4 0 0 1 0 7M18 19c-.2-1.5-.7-2.7-1.5-3.6"/></svg>'
+  roster: '<svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.6-3.1 3-4.8 5.5-4.8s4.9 1.7 5.5 4.8"/><path d="M16.5 6.5a4 4 0 0 1 0 7M18 19c-.2-1.5-.7-2.7-1.5-3.6"/></svg>',
+  money: '<svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="12" rx="2.5"/><path d="M3 10h18M16.5 14.5h1.5"/></svg>',
+  ops: '<svg viewBox="0 0 24 24"><path d="M14.5 4.5a4 4 0 0 0-5.3 5.3L4 15v4h4l5.2-5.2a4 4 0 0 0 5.3-5.3l-2.4 2.4-2.4-.1-.1-2.4z"/></svg>'
 };
 function renderTabs(){
-  var active = S.route === 'session' ? 'history' : S.route;
-  var tabs = [['today','오늘'],['history','기록'],['people','개인'],['roster','회원']];
+  var active = S.route === 'session' ? 'history' : (S.route === 'report' ? 'money' : S.route);
+  var tabs = [['today','오늘'],['history','기록'],['people','개인'],['money','회비'],['ops','운영'],['roster','회원']];
   var html = '';
   for(var i = 0; i < tabs.length; i++){
     var t = tabs[i];
@@ -827,6 +971,9 @@ function screenHtml(){
   }
   if(S.route === 'history') return historyHtml();
   if(S.route === 'people') return peopleHtml();
+  if(S.route === 'money') return moneyHtml();
+  if(S.route === 'ops') return opsHtml();
+  if(S.route === 'report') return reportHtml();
   if(S.route === 'roster') return rosterHtml();
   if(S.route === 'session') return sessionScreenHtml();
   return todayHtml();
@@ -846,8 +993,8 @@ function loadingHtml(){
 /* ── 오늘 ────────────────────────────────────────────────────── */
 function todayHtml(){
   var d = sess();
-  if(!d) return emptyToday();
-  return sessionBody(d, false);
+  if(!d) return courtStrip() + rsvpCard() + emptyToday();
+  return courtStrip() + rsvpCard() + sessionBody(d, false);
 }
 function emptyToday(){
   var edit = canEdit();
@@ -859,6 +1006,351 @@ function emptyToday(){
       : '회장단이 새 회차를 열면 여기에 대진과 순위가 나타납니다.') + '</p>' +
     '<button class="btn lime" data-act="new">새 회차 만들기</button>' +
     '</div>';
+}
+
+/* ══ 코트 퀵 · RSVP ══════════════════════════════════════════════ */
+function monthCellLabel(mm){
+  if(mm.paid > 0) return mm.paid >= 10000 ? (Math.round(mm.paid / 1000) / 10) + '만' : won(mm.paid);
+  if(mm.view === 'exempt') return '면제';
+  if(mm.view === 'paid') return '완납';
+  return '미납';
+}
+function won(n){
+  n = Number(n) || 0;
+  return n.toLocaleString('ko-KR');
+}
+function courtStrip(){
+  var f = S.facility || {};
+  var balls = f.ball_boxes === '' || f.ball_boxes == null ? '미입력' : (f.ball_boxes + '박스');
+  return '<div class="quick">' +
+    '<button class="qbtn accent" data-act="keybox"><small>코트 열쇠함</small><b>' + esc(f.keybox_pin || '—') + '</b><span class="pm">눌러서 복사</span></button>' +
+    '<button class="qbtn" data-act="account"><small>회비 계좌</small><b class="num">' + esc(f.account_no || '—') + '</b><span class="pm">' + esc(f.account_bank || '') + ' · 복사</span></button>' +
+    '<button class="qbtn" data-act="balls"><small>시합구</small><b>' + esc(balls) + '</b><span class="pm">' + (canEdit() ? '눌러서 수정' : '회장단 수정') + '</span></button>' +
+  '</div>';
+}
+function rsvpCard(){
+  var r = S.rsvp || {};
+  var total = (r.going || 0) + (r.absent || 0);
+  var pctY = total ? Math.round((r.going / total) * 100) : 0;
+  if(!r.target) return '';
+  return '<div class="card rsvp">' +
+    '<div class="rtop"><h3>' + esc(r.label || '다음') + ' 월례회 참석</h3>' +
+      '<span class="cnt">' + (total ? ('참석 <b>' + (r.going || 0) + '</b> · 불참 ' + (r.absent || 0)) : '아직 표가 없습니다') + '</span></div>' +
+    (total ? '<div class="bars"><i class="y" style="width:' + pctY + '%"></i><i class="n" style="width:' + (100 - pctY) + '%"></i></div>' : '') +
+    '<div class="spread" style="margin-top:8px"><span class="hint">' +
+      (total ? '이름을 눌러 참석·불참을 바꿀 수 있습니다.' : '참석 여부를 미리 표로 남겨 두면 대진 준비가 빨라집니다.') + '</span>' +
+      '<button class="linkbtn" data-act="rsvp">' + (total ? '내 표 남기기' : '참석 표 남기기') + '</button></div>' +
+  '</div>';
+}
+
+/* ══ 회비·장부 ══════════════════════════════════════════════════ */
+function moneyHtml(){
+  var sm = S.ledger.summary || {};
+  var f = S.facility || {};
+  var mem = S.dues.members || [];
+  var assessed = 0, paid = 0, due = 0, i;
+  for(i = 0; i < mem.length; i++){ assessed += mem[i].assessed; paid += mem[i].paid; due += mem[i].unpaid_amount || 0; }
+  var html = '<div class="mhero">' +
+    '<div class="k">' + S.dues.year + '년 장부 잔액</div>' +
+    '<div class="bal">' + won(sm.balance) + '<small>원</small></div>' +
+    '<div class="two">' +
+      '<div><b>' + won(sm.income_total) + '</b><span>수입 합계 (이월 포함)</span></div>' +
+      '<div><b>' + won(sm.expense_total) + '</b><span>지출 합계</span></div>' +
+    '</div>' +
+    '<div class="ok">' + esc(f.account_bank || '부산은행') + ' ' + esc(f.account_no || '') + '</div>' +
+  '</div>';
+
+  var tabs = [['dues','회비 현황'],['ledger','금전출납부'],['hall','찬조·경조'],['report','연말 결산']];
+  html += '<div class="subnav">';
+  for(i = 0; i < tabs.length; i++){
+    html += '<button class="chip ' + (S.moneyTab === tabs[i][0] ? 'on' : '') + '" data-act="mtab" data-f="' + tabs[i][0] + '">' + tabs[i][1] + '</button>';
+  }
+  html += '</div>';
+
+  if(S.moneyTab === 'ledger') return html + moneyLedger();
+  if(S.moneyTab === 'hall') return html + moneyHall();
+  if(S.moneyTab === 'report') return html + moneyReportTab();
+  return html + moneyDues(assessed, paid, due);
+}
+
+function moneyDues(assessed, paid, due){
+  var mem = S.dues.members || [], i;
+  var html = '<div class="dsum">' +
+    '<div><span>2026년 부과</span><b>' + won(assessed) + '</b></div>' +
+    '<div><span>납부 합계</span><b>' + won(paid) + '</b></div>' +
+    '<div><span>미납</span><b style="color:' + (due ? 'var(--danger)' : 'var(--court)') + '">' + won(due) + '</b></div>' +
+  '</div>';
+  html += '<div class="pfilter" style="margin-top:10px">';
+  var fs = [['all','전체'],['due','미납'],['reserve','자격유보']];
+  for(i = 0; i < fs.length; i++){
+    html += '<button class="chip ' + (S.duesFilter === fs[i][0] ? 'on' : '') + '" data-act="dfilter" data-f="' + fs[i][0] + '">' + fs[i][1] + '</button>';
+  }
+  html += '<span class="hint" style="align-self:center;margin-left:auto">' + S.dues.year + '년 · 회장단 자료 기준</span></div>';
+
+  var list = [];
+  for(i = 0; i < mem.length; i++){
+    var m = mem[i];
+    if(S.duesFilter === 'due' && !(m.unpaid_amount > 0)) continue;
+    if(S.duesFilter === 'reserve' && !m.exempt) continue;
+    list.push(m);
+  }
+  if(!list.length) html += '<p class="hint" style="padding:10px 2px">해당하는 회원이 없습니다.</p>';
+  for(i = 0; i < list.length; i++){
+    var o = list[i];
+    var tag = o.exempt ? '<span class="tag res">면제</span>'
+      : (o.unpaid_amount > 0 ? '<span class="tag warn">미납 ' + won(o.unpaid_amount) + '</span>' : '<span class="tag ok">완납</span>');
+    if(o.unpaid_amount === 0 && o.balance > 0 && !o.exempt) tag = '<span class="tag ok">과납 ' + won(o.balance) + '</span>';
+    html += '<button class="mrow ' + (o.unpaid_amount > 0 ? 'warn' : '') + '" data-act="duesMember" data-id="' + o.member_id + '">' +
+      '<div class="n"><b>' + esc(o.name) + ' ' + tag + '</b>' +
+        '<span>' + (o.exempt ? esc(o.dues_note || '자격유보·면제') : ('월 ' + won(o.monthly_fee) + '원 · ' + o.covered_months + '개월 납부')) + '</span></div>' +
+      '<div class="r"><b>' + won(o.paid) + '</b><span>/ ' + won(o.assessed) + '</span></div>' +
+    '</button>';
+  }
+  return html;
+}
+
+function moneyLedger(){
+  var rows = (S.ledger.rows || []).slice().reverse();
+  var sm = S.ledger.summary || {};
+  var html = '<div class="spread" style="margin:2px 2px 8px">' +
+    '<span class="hint">' + S.dues.year + '년 · ' + rows.length + '건</span>' +
+    '<button class="chip" data-act="ledgerNew">＋ 수납·지출 입력</button></div>';
+  if(!rows.length) return html + '<p class="hint" style="padding:10px 2px">아직 장부가 없습니다.</p>';
+  var cur = '';
+  for(var i = 0; i < rows.length; i++){
+    var r = rows[i];
+    var ym = String(r.date).slice(0, 7);
+    if(ym !== cur){
+      cur = ym;
+      html += '<div class="lgdate"><span>' + Number(ym.slice(5, 7)) + '월</span><i></i></div>';
+    }
+    html += '<button class="lrow" data-act="ledgerView" data-id="' + r.id + '">' +
+      '<div class="d"><span class="acc">' + esc(r.account) + '</span>' +
+        '<span class="t">' + esc(r.descr) + (r.has_receipt ? ' 🧾' : '') + '</span></div>' +
+      '<div class="m"><b class="' + (r.kind === 'in' ? 'in' : 'out') + '">' + (r.kind === 'in' ? '+' : '−') + won(r.amount) + '</b>' +
+        '<span>' + fmtDate(r.date) + '</span></div>' +
+    '</button>';
+  }
+  html += '<p class="hint" style="margin:10px 2px 0">잔액 ' + won(sm.balance) + '원 = 수입 ' + won(sm.income_total) + ' − 지출 ' + won(sm.expense_total) + '</p>';
+  return html;
+}
+
+function moneyHall(){
+  var list = S.donations || [], i;
+  var dons = [], cons = [];
+  var sd = 0, sc = 0;
+  for(i = 0; i < list.length; i++){
+    if(list[i].account === '찬조금'){ dons.push(list[i]); sd += list[i].amount; }
+    else { cons.push(list[i]); sc += list[i].amount; }
+  }
+  function cards(arr, sign){
+    if(!arr.length) return '<p class="hint" style="padding:6px 2px">기록이 없습니다.</p>';
+    var out = '<div class="hall">';
+    for(var j = arr.length - 1; j >= 0; j--){
+      var d = arr[j];
+      out += '<button class="hcard" data-act="ledgerView" data-id="' + d.id + '">' +
+        '<div><b>' + esc(d.member_name || d.descr) + '</b><span>' + fmtDate(d.date) + ' · ' + esc(d.descr) + ' ' + esc(d.note || '') + '</span></div>' +
+        '<div class="am">' + sign + won(d.amount) + '</div></button>';
+    }
+    return out + '</div>';
+  }
+  return '<div class="dsum">' +
+      '<div><span>찬조금</span><b>' + won(sd) + '</b></div>' +
+      '<div><span>경조사비</span><b>' + won(sc) + '</b></div>' +
+      '<div><span>건수</span><b>' + (dons.length + cons.length) + '</b></div>' +
+    '</div>' +
+    '<div class="sec-title"><h2>찬조금 명예의 전당</h2><span class="sub">받은 찬조</span></div>' + cards(dons, '+') +
+    '<div class="sec-title"><h2>경조사비</h2><span class="sub">회칙 제18조 · 20만원</span></div>' + cards(cons, '−') +
+    '<button class="btn" style="margin-top:12px" data-act="donationNew">＋ 찬조·경조 등록</button>';
+}
+
+function moneyReportTab(){
+  return '<div class="card stack">' +
+    '<div class="spread"><b style="font-size:14px">' + S.dues.year + '년 연말 결산서</b><span class="badge kdk">총회 양식</span></div>' +
+    '<p class="hint">월회비 납부표·수입지출 총괄·잔액을 정기총회 안건집과 같은 모양으로 한 장에 담습니다. 인쇄하거나 PDF로 저장해 그대로 쓰실 수 있습니다.</p>' +
+    '<button class="btn lime" data-act="openReport">결산서 열기 · 인쇄/PDF</button>' +
+    '<div class="btnrow"><button class="btn" data-act="csvDues">회비 표 CSV</button>' +
+    '<button class="btn" data-act="csvLedger">장부 CSV</button></div>' +
+  '</div>';
+}
+
+/* ══ 운영(코트·문서) ════════════════════════════════════════════ */
+function opsHtml(){
+  var f = S.facility || {};
+  var html = '<div class="sec-title" style="margin-top:4px"><h2>코트 시설</h2><span class="sub">열쇠함 · 계좌 · 시합구</span></div>';
+  html += '<div class="card stack">' +
+    '<div class="spread"><div><div class="hint">열쇠함 비밀번호</div><b style="font-size:26px;letter-spacing:.06em">' + esc(f.keybox_pin || '—') + '</b></div>' +
+      '<button class="chip" data-act="keybox">복사</button></div>' +
+    '<div class="spread" style="border-top:1px solid var(--line2);padding-top:9px"><div><div class="hint">회비 계좌</div><b style="font-size:14px">' + esc(f.account_bank || '') + ' ' + esc(f.account_no || '') + '</b><div class="hint">' + esc(f.account_holder || '') + '</div></div>' +
+      '<button class="chip" data-act="account">복사</button></div>' +
+    '<div class="spread" style="border-top:1px solid var(--line2);padding-top:9px"><div><div class="hint">시합구 박스</div><b style="font-size:18px">' + (f.ball_boxes === '' || f.ball_boxes == null ? '미입력' : esc(f.ball_boxes) + '박스') + '</b></div>' +
+      '<button class="chip" data-act="balls">수정</button></div>' +
+    (f.court_note ? '<p class="hint" style="border-top:1px solid var(--line2);padding-top:9px">' + esc(f.court_note) + '</p>' : '') +
+  '</div>';
+
+  html += '<div class="sec-title"><h2>코트 보수 요청함</h2><span class="sub">' + (S.maint.length || 0) + '건</span></div>';
+  html += '<button class="btn" data-act="maintNew">＋ 보수 요청 (사진·메모)</button>';
+  var opens = (S.maint || []).filter(function(m){ return m.status !== 'done'; });
+  var dones = (S.maint || []).filter(function(m){ return m.status === 'done'; });
+  var i;
+  if(!opens.length && !dones.length){
+    html += '<p class="hint" style="padding:10px 2px">코트에 고칠 곳이 생기면 여기에 사진과 함께 남겨 두세요.</p>';
+  }
+  for(i = 0; i < opens.length; i++){
+    var m = opens[i];
+    html += '<button class="mrow" data-act="maintView" data-id="' + m.id + '">' +
+      '<div class="n"><b>' + esc(m.title) + '</b><span>' + fmtDate(m.date) + ' · ' + esc(m.author || '') + (m.note ? ' · ' + esc(m.note.slice(0, 40)) : '') + '</span></div>' +
+      '<div class="r"><span class="tag warn">진행 중</span>' + (m.has_photo ? '<span>📷</span>' : '') + '</div></button>';
+  }
+  if(dones.length){
+    html += '<div class="lgdate"><span>완료 ' + dones.length + '건</span><i></i></div>';
+    for(i = 0; i < dones.length; i++){
+      var d = dones[i];
+      html += '<button class="mrow" data-act="maintView" data-id="' + d.id + '">' +
+        '<div class="n"><b style="color:var(--ink3)">' + esc(d.title) + '</b><span>' + fmtDate(d.date) + '</span></div>' +
+        '<div class="r"><span class="tag ok">완료</span></div></button>';
+    }
+  }
+
+  html += '<div class="sec-title"><h2>문서함</h2><span class="sub">회칙 · 회의록 · 입대의 자료</span></div>';
+  html += '<button class="btn" data-act="docNew">＋ 문서 추가</button>';
+  var docs = S.docs || [];
+  if(!docs.length) html += '<p class="hint" style="padding:10px 2px">문서가 없습니다.</p>';
+  for(i = 0; i < docs.length; i++){
+    var doc = docs[i];
+    html += '<button class="mrow" data-act="docView" data-id="' + doc.id + '">' +
+      '<div class="n"><b>' + esc(doc.title) + '</b><span>' + fmtDate(String(doc.updated_at || '').slice(0, 10)) + (doc.updated_by ? ' · ' + esc(doc.updated_by) : '') + '</span></div>' +
+      '<div class="r"><span class="tag">' + esc(doc.category) + '</span></div></button>';
+  }
+  return html;
+}
+
+/* ══ 연말 결산서 ═══════════════════════════════════════════════ */
+var ACCOUNT_ORDER = ['이월금','월회비','찬조금','기타수입','수선충당금','행사준비','회식비','관리비','대회참가비','경조사비','코트소모품','시설유지보수','기타지출'];
+function reportHtml(){
+  var sm = S.ledger.summary || { income: {}, expense: {} };
+  var mem = (S.dues.members || []).slice().sort(function(a, b){
+    var A = memberById(a.member_id), B = memberById(b.member_id);
+    return ((A ? A.sort_order : 99) - (B ? B.sort_order : 99));
+  });
+  var y = S.dues.year;
+  var i, act = 0, res = 0, coach = 0;
+  for(i = 0; i < mem.length; i++){
+    if(mem[i].member_status === 'coach') coach++;
+    else if(mem[i].member_status === 'reserve') res++;
+    else act++;
+  }
+  var html = '<button class="back noprint" data-act="tab" data-tab="money">‹ 회비·장부</button>' +
+    '<div class="row noprint" style="margin-bottom:10px;gap:6px;flex-wrap:wrap">' +
+      '<button class="chip" data-act="printReport">🖵 인쇄 · PDF 저장</button>' +
+      '<button class="chip" data-act="csvDues">회비 CSV</button>' +
+      '<button class="chip" data-act="csvLedger">장부 CSV</button></div>';
+
+  html += '<div class="rep">' +
+    '<h1>부곡SK아파트 테니스클럽 ' + y + '년 결산 보고</h1>' +
+    '<div class="sub">기준일 ' + (S.ledger.rows.length ? fmtDate(S.ledger.rows[S.ledger.rows.length - 1].date) : '—') + ' · 부곡SK테니스클럽</div>';
+
+  /* 1. 총괄 */
+  html += '<h2>1. 수입·지출 총괄</h2><table><thead><tr><th style="width:36%">계정과목</th><th>수입</th><th>지출</th></tr></thead><tbody>';
+  var incT = 0, expT = 0;
+  for(i = 0; i < ACCOUNT_ORDER.length; i++){
+    var a = ACCOUNT_ORDER[i];
+    var iv = (sm.income || {})[a] || 0, ov = (sm.expense || {})[a] || 0;
+    if(!iv && !ov && a !== '이월금') continue;
+    incT += iv; expT += ov;
+    html += '<tr><td class="l">' + a + '</td><td class="r">' + (iv ? won(iv) : '') + '</td><td class="r">' + (ov ? won(ov) : '') + '</td></tr>';
+  }
+  html += '<tr class="tot"><td class="l">합계</td><td class="r">' + won(incT) + '</td><td class="r">' + won(expT) + '</td></tr>';
+  html += '<tr class="tot"><td class="l">잔액 (수입 − 지출)</td><td class="r" colspan="2">' + won(incT - expT) + ' 원</td></tr>';
+  html += '</tbody></table>';
+
+  /* 2. 회원 현황 */
+  var reserveNames = mem.filter(function(x){ return x.member_status === 'reserve'; }).map(function(x){ return x.name; }).join(', ');
+  html += '<h2>2. 회원 현황</h2><table><thead><tr><th class="l">구분</th><th>정회원</th><th>활동 회원</th><th>자격유보</th><th>전담코치(면제)</th></tr></thead>' +
+    '<tbody><tr><td class="l">인원</td><td>' + mem.length + '명</td><td>' + act + '명</td><td>' + res + '명</td><td>' + coach + '명</td></tr></tbody></table>';
+  html += '<div class="note">자격유보: ' + esc(reserveNames || '없음') + '</div>';
+
+  /* 3. 월회비 납부표 — 인쇄에서는 새 장에서 시작 */
+  html += '<section class="newpage"><h2>3. ' + y + '년 월회비 납부 현황</h2>' +
+    '<p class="hint noprint" style="margin:-2px 0 5px;font-size:10px">표를 옆으로 밀면 납부·부과·차액까지 보입니다. 인쇄하면 한 장에 다 들어갑니다.</p>' +
+    '<div class="scroll"><table class="dt"><thead><tr><th class="l">성명</th>';
+  for(i = 1; i <= 12; i++) html += '<th>' + i + '</th>';
+  html += '<th>납부</th><th>부과</th><th>차액</th></tr></thead><tbody>';
+  for(i = 0; i < mem.length; i++){
+    var o = mem[i];
+    html += '<tr><td class="l">' + esc(o.name) + '</td>';
+    for(var k = 0; k < 12; k++){
+      var m = o.months[k] || { view: 'unpaid', paid: 0 };
+      var cell, cls2 = '';
+      if(m.paid > 0) cell = String(Math.round(m.paid / 1000));
+      else if(m.view === 'exempt') cell = '-';
+      else if(m.view === 'paid') cell = '·';
+      else { cell = '미'; cls2 = ' class="mi"'; }
+      html += '<td' + cls2 + '>' + cell + '</td>';
+    }
+    var diff = o.balance;
+    html += '<td class="r">' + won(o.paid) + '</td><td class="r">' + won(o.assessed) + '</td>' +
+      '<td class="r">' + (diff ? (diff > 0 ? '+' : '') + won(diff) : '0') + '</td></tr>';
+  }
+  html += '</tbody></table></div>' +
+    '<div class="note">칸 숫자는 그 달에 들어온 금액(천원)입니다. ·는 앞서 낸 돈으로 그 달까지 채워진 경우, 미는 미납, -는 면제(자격유보·코치)입니다.<br>' +
+    '부과는 회칙 제6조(월 40,000원, 부부 여성 회원 30,000원)와 자격유보 면제를 기준으로 계산했습니다.</div></section>';
+
+  html += '<div class="note">이 결산서는 앱 장부와 회비 납부 기록에서 바로 만들었습니다. 인쇄하거나 PDF로 저장해 정기총회 자료로 쓰세요.</div>';
+  html += '</div>';
+  return html;
+}
+
+/* CSV */
+function download(name, text){
+  var blob = new Blob(['\ufeff' + text], { type: 'text/csv;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 400);
+}
+function csvCell(v){
+  var s = String(v == null ? '' : v);
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function csvDues(){
+  var y = S.dues.year;
+  var lines = ['성명,구분,월회비,' + Array.apply(null, { length: 12 }).map(function(_, i){ return (i + 1) + '월'; }).join(',') + ',납부액,부과액,차액'];
+  var mem = (S.dues.members || []).slice().sort(function(a, b){
+    var A = memberById(a.member_id), B = memberById(b.member_id);
+    return ((A ? A.sort_order : 99) - (B ? B.sort_order : 99));
+  });
+  for(var i = 0; i < mem.length; i++){
+    var o = mem[i];
+    var cells = [];
+    for(var k = 0; k < 12; k++){
+      var m = o.months[k] || { view: 'unpaid', paid: 0 };
+      cells.push(m.view === 'exempt' ? '면제' : (m.paid > 0 ? m.paid : (m.view === 'paid' ? '완납' : '미납')));
+    }
+    lines.push([o.name, o.member_status === 'reserve' ? '자격유보' : (o.member_status === 'coach' ? '코치' : '활동'), o.monthly_fee]
+      .concat(cells).concat([o.paid, o.assessed, o.balance]).map(csvCell).join(','));
+  }
+  download('부곡SK_회비납부_' + y + '.csv', lines.join('\n'));
+  toast('회비 표를 CSV로 내려받았습니다');
+}
+function csvLedger(){
+  var rows = S.ledger.rows || [];
+  var lines = ['날짜,구분,계정과목,내역,금액,대상,비고,영수증'];
+  for(var i = 0; i < rows.length; i++){
+    var r = rows[i];
+    lines.push([r.date, r.kind === 'in' ? '수입' : '지출', r.account, r.descr, r.amount, r.member_name || '', r.note || '', r.has_receipt ? '있음' : '']
+      .map(csvCell).join(','));
+  }
+  download('부곡SK_금전출납부_' + S.dues.year + '.csv', lines.join('\n'));
+  toast('장부를 CSV로 내려받았습니다');
+}
+
+function duesOf(memberId){
+  var mem = S.dues.members || [];
+  for(var i = 0; i < mem.length; i++){ if(mem[i].member_id === memberId) return mem[i]; }
+  return null;
 }
 function sessionScreenHtml(){
   var d = sess();
@@ -924,7 +1416,7 @@ function sessionBody(d, fromList){
     '<button class="act' + lock + '" data-act="toggleStatus"><i>' + (open ? '◼' : '↺') + '</i><span>' + (open ? '마감' : '다시 열기') + '</span></button>' +
   '</div>';
 
-  html += '<div class="row" style="margin-top:8px;gap:8px">' +
+  html += '<div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">' +
     (canEdit()
       ? '<button class="chip" data-act="sessEdit">회차 정보 수정</button><button class="chip" data-act="new">＋ 새 회차</button>'
       : '<span class="chip" data-act="sessEdit" style="opacity:.75">회차 정보</span>') +
@@ -1334,8 +1826,87 @@ function renderModal(){
   if(!M){ r.hidden = true; r.innerHTML = ''; return; }
   r.innerHTML = sheetWrap(modalInner());
   r.hidden = false;
+  if(M.type === 'ledgerView' && M.hasReceipt) loadReceipt(M.id);
+  if(M.type === 'maintView' && M.hasPhoto) loadMaintPhoto(M.id);
   var focusEl = byId('pinInput');
   if(focusEl) setTimeout(function(){ focusEl.focus(); }, 120);
+}
+
+/* 영수증·보수 사진은 목록에 안 싣고 누를 때만 가져온다 */
+function loadReceipt(id){
+  fetch(API, { method: 'POST', headers: headers(), body: JSON.stringify({ action: 'ledger_receipt', id: id }) })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var box = byId('rcpt'); if(!box) return;
+      if(j && j.ok && j.receipt) box.outerHTML = '<img class="thumb" src="data:' + j.receipt.mime + ';base64,' + j.receipt.data + '" alt="영수증">';
+      else box.textContent = '영수증 사진이 없습니다.';
+    })
+    .catch(function(){ var box = byId('rcpt'); if(box) box.textContent = '사진을 불러오지 못했습니다.'; });
+}
+function loadMaintPhoto(id){
+  fetch(API, { method: 'POST', headers: headers(), body: JSON.stringify({ action: 'maint_photo', id: id }) })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var box = byId('mphoto'); if(!box) return;
+      if(j && j.ok && j.photo) box.outerHTML = '<img class="thumb" src="data:' + j.photo.mime + ';base64,' + j.photo.data + '" alt="현장 사진">';
+      else box.textContent = '';
+    })
+    .catch(function(){});
+}
+
+/* 사진 줄이기 — 1400px · JPEG 72% (서버 본문을 가볍게) */
+function handlePhoto(file, cb){
+  if(!file) return;
+  if(!/^image\//.test(file.type)){ toast('사진 파일만 올릴 수 있습니다'); return; }
+  var fr = new FileReader();
+  fr.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var max = 1400, w = img.width, h = img.height;
+      if(w > max || h > max){
+        if(w >= h){ h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; }
+      }
+      var c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      cb(c.toDataURL('image/jpeg', 0.72));
+    };
+    img.onerror = function(){ toast('사진을 읽지 못했습니다'); };
+    img.src = fr.result;
+  };
+  fr.readAsDataURL(file);
+}
+
+function doOcr(dataUrl){
+  fetch(API, { method: 'POST', headers: headers(), body: JSON.stringify({ action: 'receipt_ocr', image: dataUrl }) })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(!M || M.type !== 'ledgerForm') return;
+      if(!j || !j.ok){
+        M.ocrMsg = (j && j.error) || '영수증을 읽지 못했습니다. 직접 넣어 주세요.';
+        renderModal(); return;
+      }
+      var o = j.ocr || {};
+      M.form.kind = 'out';
+      if(o.date) M.form.date = o.date;
+      if(o.descr) M.form.descr = o.descr;
+      if(o.amount) M.form.amount = String(o.amount);
+      if(o.account) M.form.account = o.account;
+      if(o.vendor) M.form.note = o.vendor + (o.items ? ' · ' + o.items : '');
+      M.ocrMsg = '영수증에서 읽었습니다(' + (o.account || '') + '). 틀린 칸은 고쳐 주세요.';
+      renderModal();
+    })
+    .catch(function(){ if(M){ M.ocrMsg = '영수증을 읽지 못했습니다. 직접 넣어 주세요.'; renderModal(); } });
+}
+
+function facilityModal(){
+  var f = S.facility || {};
+  return '<div class="mtop"><div><div class="mkick">코트 안내</div><h3>열쇠함·시합구</h3></div>' +
+    '<button class="x" data-act="mclose">✕</button></div>' +
+    '<div class="fld"><label>열쇠함 비밀번호</label><input id="fcPin" class="inp" value="' + esc(f.keybox_pin || '') + '" inputmode="numeric" autocomplete="off"></div>' +
+    '<div class="fld"><label>시합구 박스 수량</label><input id="fcBalls" class="inp" value="' + esc(f.ball_boxes || '') + '" inputmode="numeric" placeholder="예) 2" autocomplete="off"></div>' +
+    '<div class="fld"><label>코트 안내문 (선택)</label><input id="fcNote" class="inp" value="' + esc(f.court_note || '') + '" placeholder="예) 사용 후 조명 소등" autocomplete="off"></div>' +
+    '<div class="mfoot"><button class="btn lime" data-act="facilitySave">저장</button></div>';
 }
 function modalInner(){
   if(!M) return '';
@@ -1350,6 +1921,15 @@ function modalInner(){
   if(M.type === 'sessEdit') return sessEditModal();
   if(M.type === 'changePin') return changePinModal();
   if(M.type === 'lockOn') return lockOnModal();
+  if(M.type === 'dues') return duesMemberModal();
+  if(M.type === 'ledgerForm') return ledgerFormModal();
+  if(M.type === 'ledgerView') return ledgerViewModal();
+  if(M.type === 'maintForm') return maintFormModal();
+  if(M.type === 'maintView') return maintViewModal();
+  if(M.type === 'docView') return docViewModal();
+  if(M.type === 'docForm') return docFormModal();
+  if(M.type === 'rsvp') return rsvpModal();
+  if(M.type === 'facility') return facilityModal();
   if(M.type === 'confirm') return confirmInner();
   return '';
 }
@@ -1388,7 +1968,8 @@ function newSessionModal(){
   if(!M.draft){
     var t = S.today || todayStr();
     M.draft = { date: t, title: defaultTitle(t), mode: 'kdk_ab', games: 4, courts: 1,
-      rule: '노애드 · 6게임 선취 (5:5 타이브레이크)', format: 'doubles' };
+      rule: '노애드 · 6게임 선취 (5:5 타이브레이크)', format: 'doubles',
+      from_rsvp: !!(S.rsvp && S.rsvp.going > 0) };
   }
   var d = M.draft;
   var modes = [
@@ -1424,7 +2005,15 @@ function newSessionModal(){
     }).join('') + '</div>' +
     '<div class="fld" style="margin-top:14px"><label>경기 규칙 (회차 위에 표시됩니다)</label>' +
       '<input id="fRule" class="inp" value="' + esc(d.rule) + '"></div>' +
-    '<p class="hint" style="margin:4px 0 10px">만들면 지금 명단의 회원이 모두 참석으로 들어갑니다. 빠지는 분은 다음 화면의 <b>출석</b>에서 빼시면 됩니다.</p>' +
+    (S.rsvp && S.rsvp.going > 0
+      ? '<h4>출석 명단</h4><div class="chips">' +
+          '<button class="chip ' + (d.from_rsvp ? 'on' : '') + '" data-act="nrsvp" data-f="1">참석 투표 ' + S.rsvp.going + '명으로</button>' +
+          '<button class="chip ' + (!d.from_rsvp ? 'on' : '') + '" data-act="nrsvp" data-f="0">회원 전체로</button></div>'
+      : '') +
+    '<p class="hint" style="margin:4px 0 10px">' +
+      (d.from_rsvp && S.rsvp && S.rsvp.going > 0
+        ? '참석 투표에서 참석으로 답한 ' + S.rsvp.going + '명을 출석 명단으로 불러옵니다. 빠지는 분은 다음 화면의 <b>출석</b>에서 빼시면 됩니다.'
+        : '만들면 지금 명단의 회원이 모두 참석으로 들어갑니다. 빠지는 분은 다음 화면의 <b>출석</b>에서 빼시면 됩니다.') + '</p>' +
     '<button class="btn lime" data-act="createSession">회차 열기</button>';
   return html;
 }
@@ -1627,6 +2216,31 @@ function scoreModal(){
   return html;
 }
 
+/* 마이 라커룸 — 본인 회비 현황 */
+function duesBlock(memberId){
+  var o = duesOf(memberId);
+  if(!o) return '';
+  var tag = o.exempt ? '<span class="tag res">회비 면제</span>'
+    : (o.unpaid_amount > 0 ? '<span class="tag warn">미납 ' + won(o.unpaid_amount) + '원</span>' : '<span class="tag ok">완납</span>');
+  var html = '<h4 style="margin-top:14px">' + S.dues.year + '년 회비 ' + tag + '</h4>' +
+    '<div class="dsum">' +
+      '<div><span>부과</span><b>' + won(o.assessed) + '</b></div>' +
+      '<div><span>납부</span><b>' + won(o.paid) + '</b></div>' +
+      '<div><span>' + (o.balance < 0 ? '미납' : (o.balance > 0 ? '과납' : '차액')) + '</span><b>' + won(Math.abs(o.balance)) + '</b></div>' +
+    '</div><div class="dgrid">';
+  for(var i = 0; i < 12; i++){
+    var mm = o.months[i] || { view: 'unpaid', paid: 0 };
+    var cls = mm.view === 'exempt' ? 'exempt' : (mm.view === 'paid' ? 'paid' : 'unpaid');
+    html += '<span class="dc ' + cls + '"><b>' + (i + 1) + '</b><span class="amt">' +
+      monthCellLabel(mm) + '</span></span>';
+  }
+  html += '</div>' +
+    '<div class="spread" style="margin-top:8px"><span class="hint">' +
+      (o.exempt ? esc(o.dues_note || '') : ('월 ' + won(o.monthly_fee) + '원 · ' + o.covered_months + '개월 납부')) +
+    '</span><button class="linkbtn" data-act="duesOpen" data-id="' + memberId + '">납부 내역</button></div>';
+  return html;
+}
+
 /* ---- 개인 상세 ---- */
 function personModal(){
   var m = memberById(M.id);
@@ -1652,6 +2266,7 @@ function personModal(){
       '<div class="bn"><span>승률</span><b>' + (sub.win_rate == null ? '–' : Math.round(sub.win_rate * 10) / 10) + (sub.win_rate == null ? '' : '<small>%</small>') + '</b></div>' +
       '<div class="bn"><span>출석률</span><b>' + (st.att_rate == null ? '–' : Math.round(st.att_rate * 10) / 10) + (st.att_rate == null ? '' : '<small>%</small>') + '</b></div>' +
     '</div>' +
+    duesBlock(M.id) +
     '<div class="dl">' +
       '<div><span>경기</span><b>' + (sub.games || 0) + '</b></div>' +
       '<div><span>승 · 무 · 패</span><b>' + (sub.wins || 0) + ' · ' + (sub.draws || 0) + ' · ' + (sub.losses || 0) + '</b></div>' +
@@ -1763,6 +2378,190 @@ function askConfirm(title, body, yes, run, danger){
   openModal({ type: 'confirm', title: title, body: body, yes: yes || '확인', run: run, danger: !!danger });
 }
 
+/* ══ 회비 상세(마이 라커룸) ══════════════════════════════════════ */
+function duesMemberModal(){
+  var o = duesOf(M.memberId);
+  if(!o) return '<div class="mtop"><div><h3>회비 기록 없음</h3></div><button class="x" data-act="mclose">✕</button></div>';
+  var m = memberById(o.member_id) || { name: o.name };
+  var tag = o.exempt ? '<span class="tag res">' + esc(o.dues_note || '면제') + '</span>'
+    : (o.unpaid_amount > 0 ? '<span class="tag warn">미납 ' + won(o.unpaid_amount) + '원</span>' : '<span class="tag ok">완납</span>');
+  var html = '<div class="mtop"><div><div class="mkick">' + S.dues.year + '년 회비</div><h3>' + esc(o.name) + ' ' + tag + '</h3></div>' +
+    '<button class="x" data-act="mclose">✕</button></div>';
+  html += '<div class="dsum">' +
+    '<div><span>부과</span><b>' + won(o.assessed) + '</b></div>' +
+    '<div><span>납부</span><b>' + won(o.paid) + '</b></div>' +
+    '<div><span>' + (o.balance < 0 ? '미납' : (o.balance > 0 ? '과납' : '차액')) + '</span><b>' + won(Math.abs(o.balance)) + '</b></div>' +
+  '</div>';
+  html += '<div class="dgrid">';
+  for(var i = 0; i < 12; i++){
+    var mm = o.months[i] || { view: 'unpaid', paid: 0, due: 0, m: i + 1 };
+    var cls = mm.view === 'exempt' ? 'exempt' : (mm.view === 'paid' ? 'paid' : 'unpaid');
+    html += '<button class="dc ' + cls + '" data-act="duesCell" data-m="' + (i + 1) + '"><b>' + (i + 1) + '</b>' +
+      '<span class="amt">' + monthCellLabel(mm) + '</span></button>';
+  }
+  html += '</div>';
+  html += '<p class="hint" style="margin-top:9px">칸을 누르면 그 달을 납부·취소할 수 있습니다. 납부하면 금전출납부에 월회비 수입으로 함께 기록됩니다.</p>';
+  if(o.months && o.months.length){
+    var paidCells = o.months.filter(function(x){ return x.paid > 0; });
+    if(paidCells.length){
+      html += '<h4>입금 기록</h4><div class="dl">';
+      for(var k = 0; k < paidCells.length; k++){
+        html += '<div><span>' + paidCells[k].m + '월 칸 입금</span><b>' + won(paidCells[k].paid) + '원</b></div>';
+      }
+      html += '</div>';
+    }
+  }
+  if(canEdit() && !o.exempt && o.unpaid_amount > 0){
+    html += '<div class="mfoot"><button class="btn lime" data-act="duesPayAll">미납 ' + o.unpaid_months + '개월 한 번에 납부</button></div>';
+  }
+  return html;
+}
+
+/* ══ 장부 입력 ══════════════════════════════════════════════════ */
+function ledgerFormModal(){
+  if(!M.form){
+    M.form = {
+      id: M.id || null, kind: M.kind || 'out', account: M.account || '',
+      date: M.date || S.today || todayStr(), descr: M.descr || '', amount: M.amount || '', note: M.note || ''
+    };
+  }
+  var f = M.form;
+  var accs = (S.accounts || []).filter(function(a){ return a.kind === f.kind && a.name !== '이월금'; });
+  if(!f.account || !accs.some(function(a){ return a.name === f.account; })) f.account = accs.length ? accs[0].name : '';
+  var html = '<div class="mtop"><div><div class="mkick">' + (f.id ? '장부 고치기' : '수납·지출') + '</div><h3>' + (f.id ? '장부 줄을 고칩니다' : '장부에 기록합니다') + '</h3></div>' +
+    '<button class="x" data-act="mclose">✕</button></div>';
+
+  if(!f.id){
+    html += '<div class="cam">' +
+      '<div style="font-size:22px">🧾</div><b>영수증 사진으로 자동 입력</b>' +
+      '<span>찍으면 날짜·상호·금액·계정과목을 읽어 아래 칸을 채웁니다.</span>' +
+      '<input id="fPhoto" type="file" accept="image/*" capture="environment" style="margin-top:8px;font-size:12px;max-width:240px"></div>';
+  }
+  if(M.image) html += '<img class="thumb" src="' + M.image + '" alt="영수증">';
+  if(M.ocrMsg) html += '<p class="hint" style="margin-top:6px">' + esc(M.ocrMsg) + '</p>';
+
+  html += '<h4>구분</h4><div class="chips">' +
+    '<button class="chip ' + (f.kind === 'in' ? 'on' : '') + '" data-act="lfKind" data-f="in">수입</button>' +
+    '<button class="chip ' + (f.kind === 'out' ? 'on' : '') + '" data-act="lfKind" data-f="out">지출</button></div>';
+  html += '<div class="fld" style="margin-top:10px"><label>날짜</label><input id="lfDate" type="date" class="inp" value="' + esc(f.date) + '"></div>';
+  html += '<div class="fld"><label>계정과목</label><select id="lfAcc" class="inp">';
+  for(var i = 0; i < accs.length; i++){
+    html += '<option value="' + esc(accs[i].name) + '"' + (accs[i].name === f.account ? ' selected' : '') + '>' + esc(accs[i].name) + '</option>';
+  }
+  html += '</select></div>';
+  html += '<div class="fld"><label>내역</label><input id="lfDescr" class="inp" value="' + esc(f.descr) + '" placeholder="예) 테니스공 2박스" autocomplete="off"></div>';
+  html += '<div class="fld"><label>금액 (원)</label><input id="lfAmt" class="inp" type="tel" inputmode="numeric" value="' + esc(f.amount) + '" placeholder="예) 240000" autocomplete="off"></div>';
+  html += '<div class="fld"><label>메모 (선택)</label><input id="lfNote" class="inp" value="' + esc(f.note) + '" placeholder="예) 거창 준우승 · 김태호 대리입금" autocomplete="off"></div>';
+  html += '<div class="fld"><label>작성자 (선택)</label><input id="lfWho" class="inp" value="' + esc(f.author || '') + '" placeholder="이름" autocomplete="off"></div>';
+  html += '<div class="mfoot"><button class="btn lime" data-act="ledgerSave" id="lfSave">저장</button></div>';
+  return html;
+}
+function syncLedgerForm(){
+  if(!M || !M.form) return;
+  var a = byId('lfDate'), b = byId('lfAcc'), c = byId('lfDescr'), d = byId('lfAmt'), e = byId('lfNote'), w = byId('lfWho');
+  if(a && a.value) M.form.date = a.value;
+  if(b) M.form.account = b.value;
+  if(c) M.form.descr = c.value;
+  if(d) M.form.amount = d.value.replace(/[^0-9]/g, '');
+  if(e) M.form.note = e.value;
+  if(w) M.form.author = w.value;
+}
+
+function ledgerViewModal(){
+  var list = S.ledger.rows || [], r = null;
+  for(var i = 0; i < list.length; i++){ if(list[i].id === M.id) r = list[i]; }
+  if(!r) return '<div class="mtop"><div><h3>장부 줄을 찾지 못했습니다</h3></div><button class="x" data-act="mclose">✕</button></div>';
+  var html = '<div class="mtop"><div><div class="mkick">' + esc(r.account) + ' · ' + (r.kind === 'in' ? '수입' : '지출') + '</div><h3>' + esc(r.descr) + '</h3></div>' +
+    '<button class="x" data-act="mclose">✕</button></div>';
+  html += '<div class="dl" style="margin-top:6px">' +
+    '<div><span>금액</span><b style="font-size:16px">' + (r.kind === 'in' ? '+' : '−') + won(r.amount) + '원</b></div>' +
+    '<div><span>날짜</span><b>' + fmtDate(r.date) + '</b></div>' +
+    (r.member_name ? '<div><span>대상</span><b>' + esc(r.member_name) + '</b></div>' : '') +
+    (r.note ? '<div><span>메모</span><b>' + esc(r.note) + '</b></div>' : '') +
+    (r.source && r.source !== 'app' ? '<div><span>출처</span><b>' + (r.source === 'dues' ? '회비 납부 연동' : (r.source === 'excel' ? '총무 엑셀 장부' : '총괄 대조분')) + '</b></div>' : '') +
+  '</div>';
+  if(r.has_receipt){
+    html += '<h4>영수증</h4><div id="rcpt" class="hint">불러오는 중…</div>';
+  }
+  html += '<div class="mfoot"><div class="row">' +
+    '<button class="btn ghost danger" data-act="ledgerDel">지우기</button>' +
+    '<button class="btn" data-act="ledgerEdit">고치기</button></div></div>';
+  return html;
+}
+
+/* ══ 보수 요청 ══════════════════════════════════════════════════ */
+function maintFormModal(){
+  return '<div class="mtop"><div><div class="mkick">코트 보수</div><h3>고칠 곳을 남깁니다</h3></div>' +
+    '<button class="x" data-act="mclose">✕</button></div>' +
+    '<div class="fld"><label>한 줄 요약</label><input id="mfTitle" class="inp" placeholder="예) 2번 코트 네트 높이" autocomplete="off"></div>' +
+    '<div class="fld"><label>자세한 내용</label><textarea id="mfNote" class="inp" rows="4" placeholder="언제부터 · 어떤 상태인지"></textarea></div>' +
+    '<div class="fld"><label>사진 (선택)</label><input id="mfPhoto" type="file" accept="image/*" capture="environment" class="inp" style="padding:8px"></div>' +
+    '<div class="fld"><label>남긴 사람</label><input id="mfWho" class="inp" placeholder="이름 (선택)" autocomplete="off"></div>' +
+    '<div class="mfoot"><button class="btn lime" data-act="maintSave">올리기</button></div>';
+}
+
+function maintViewModal(){
+  var list = S.maint || [], m = null;
+  for(var i = 0; i < list.length; i++){ if(list[i].id === M.id) m = list[i]; }
+  if(!m) return '<div class="mtop"><div><h3>요청을 찾지 못했습니다</h3></div><button class="x" data-act="mclose">✕</button></div>';
+  var html = '<div class="mtop"><div><div class="mkick">' + (m.status === 'done' ? '완료' : '진행 중') + '</div><h3>' + esc(m.title) + '</h3></div>' +
+    '<button class="x" data-act="mclose">✕</button></div>' +
+    '<p class="hint">' + fmtDate(m.date) + ' · ' + esc(m.author || '') + '</p>' +
+    (m.note ? '<p class="docbody">' + esc(m.note) + '</p>' : '');
+  if(m.has_photo) html += '<div id="mphoto" class="hint" style="margin-top:8px">사진 불러오는 중…</div>';
+  html += '<div class="mfoot"><div class="row">' +
+    '<button class="btn ghost danger" data-act="maintDel">지우기</button>' +
+    '<button class="btn ' + (m.status === 'done' ? '' : 'lime') + '" data-act="maintDone">' + (m.status === 'done' ? '다시 진행 중' : '보수 완료') + '</button></div></div>';
+  return html;
+}
+
+/* ══ 문서 ══════════════════════════════════════════════════════ */
+function docViewModal(){
+  var d = M.doc;
+  if(!d) return '<div class="mtop"><div><h3>문서를 불러오는 중입니다</h3></div><button class="x" data-act="mclose">✕</button></div>';
+  return '<div class="mtop"><div><div class="mkick">' + esc(d.category) + '</div><h3>' + esc(d.title) + '</h3></div>' +
+    '<button class="x" data-act="mclose">✕</button></div>' +
+    '<div class="docbody">' + esc(d.body) + '</div>' +
+    '<p class="hint" style="margin-top:10px">' + (d.updated_by ? esc(d.updated_by) + ' · ' : '') + fmtDate(String(d.updated_at || '').slice(0, 10)) + '</p>' +
+    '<div class="mfoot"><div class="row">' +
+      '<button class="btn ghost" data-act="docPrint">인쇄</button>' +
+      '<button class="btn" data-act="docEdit">고치기</button></div></div>';
+}
+function docFormModal(){
+  var d = M.doc || { category: M.category || '회의록', title: '', body: '' };
+  var cats = ['회칙', '회의록', '입대의', '결산', '기타'];
+  var html = '<div class="mtop"><div><div class="mkick">문서함</div><h3>' + (d.id ? '문서 고치기' : '새 문서') + '</h3></div>' +
+    '<button class="x" data-act="mclose">✕</button></div>';
+  html += '<div class="fld"><label>분류</label><select id="dfCat" class="inp">';
+  for(var i = 0; i < cats.length; i++){
+    html += '<option value="' + cats[i] + '"' + (cats[i] === d.category ? ' selected' : '') + '>' + cats[i] + '</option>';
+  }
+  html += '</select></div>';
+  html += '<div class="fld"><label>제목</label><input id="dfTitle" class="inp" value="' + esc(d.title) + '" autocomplete="off"></div>';
+  html += '<div class="fld"><label>내용</label><textarea id="dfBody" class="inp" rows="14" placeholder="회의 내용·회칙 조문·근거 자료를 그대로 붙여넣으세요">' + esc(d.body) + '</textarea></div>';
+  html += '<div class="mfoot"><button class="btn lime" data-act="docSave">저장</button>' +
+    (d.id ? '<button class="btn ghost danger" data-act="docDel">문서 지우기</button>' : '') + '</div>';
+  return html;
+}
+
+/* ══ RSVP ══════════════════════════════════════════════════════ */
+function rsvpModal(){
+  var rows = S.rsvp.rows || [], byId2 = {};
+  for(var i = 0; i < rows.length; i++) byId2[rows[i].member_id] = rows[i].going;
+  var list = S.members.filter(function(m){ return m.active; });
+  var html = '<div class="mtop"><div><div class="mkick">참석 투표</div><h3>' + esc(S.rsvp.label || '') + ' 월례회</h3></div>' +
+    '<button class="x" data-act="mclose">✕</button></div>' +
+    '<p class="hint" style="margin-bottom:8px">내 이름을 눌러 참석·불참을 표시합니다. 표시하면 바로 저장됩니다.</p>';
+  for(i = 0; i < list.length; i++){
+    var m = list[i], v = !!byId2[m.id];
+    html += '<button class="togrow" data-act="rsvpSet" data-id="' + m.id + '">' +
+      '<span class="tn">' + esc(m.name) + '</span>' +
+      '<span class="switch ' + (v ? 'on' : '') + '"><i></i></span></button>';
+  }
+  html += '<div class="mfoot"><button class="btn" data-act="mclose">닫기</button></div>';
+  return html;
+}
+
 /* ── 이벤트 ──────────────────────────────────────────────────── */
 document.addEventListener('click', function(ev){
   var el = ev.target;
@@ -1802,6 +2601,223 @@ document.addEventListener('click', function(ev){
   if(act === 'psort'){ S.peopleSort = el.getAttribute('data-f'); render(); return; }
   if(act === 'person'){ openModal({ type: 'person', id: parseInt(el.getAttribute('data-id'), 10), fam: 'all' }); return; }
   if(act === 'pfam'){ M.fam = el.getAttribute('data-f'); renderModal(); return; }
+
+  /* ── 코트 · 회비 · 문서 ── */
+  if(act === 'keybox'){
+    var kp = (S.facility || {}).keybox_pin || '';
+    copyText(kp, '열쇠함 비밀번호 ' + kp + ' 를 복사했습니다');
+    return;
+  }
+  if(act === 'account'){
+    var ac = (((S.facility || {}).account_bank || '') + ' ' + ((S.facility || {}).account_no || '')).trim();
+    copyText(ac, '회비 계좌를 복사했습니다');
+    return;
+  }
+  if(act === 'balls'){
+    if(!canEdit()){ openPin(function(){ openModal({ type: 'facility' }); }); return; }
+    openModal({ type: 'facility' });
+    return;
+  }
+  if(act === 'facilitySave'){
+    if(!guard()) return;
+    var fp = byId('fcPin'), fb = byId('fcBalls'), fn = byId('fcNote');
+    var jobs = [];
+    if(fp) jobs.push(['keybox_pin', fp.value.replace(/[^0-9]/g, '')]);
+    if(fb) jobs.push(['ball_boxes', fb.value.replace(/[^0-9]/g, '')]);
+    if(fn) jobs.push(['court_note', fn.value]);
+    var chain = Promise.resolve();
+    jobs.forEach(function(kv){ chain = chain.then(function(){ return api('facility_set', { key: kv[0], value: kv[1] }); }); });
+    chain.then(function(){ closeModal(); });
+    return;
+  }
+  if(act === 'mtab'){ S.moneyTab = el.getAttribute('data-f'); render(); return; }
+  if(act === 'dfilter'){ S.duesFilter = el.getAttribute('data-f'); render(); return; }
+  if(act === 'duesMember' || act === 'duesOpen'){
+    openModal({ type: 'dues', memberId: parseInt(el.getAttribute('data-id'), 10) });
+    return;
+  }
+  if(act === 'duesCell'){
+    var dO = duesOf(M.memberId);
+    if(!dO) return;
+    var mo = parseInt(el.getAttribute('data-m'), 10);
+    var mm = dO.months[mo - 1] || { view: 'unpaid' };
+    if(mm.view === 'exempt'){ toast('면제된 달입니다'); return; }
+    if(!canEdit()){ openPin(function(){ openModal({ type: 'dues', memberId: dO.member_id }); }, '회비 기록은 회장단만 바꿀 수 있습니다.'); return; }
+    if(mm.ledger_id){
+      askConfirm('납부를 취소할까요?', dO.name + ' 님 ' + mo + '월 회비 납부를 취소하고 장부 줄도 지웁니다.', '취소하기', function(){
+        api('dues_unpay', { member_id: dO.member_id, month: mo });
+      }, true);
+      return;
+    }
+    if(mm.view === 'paid'){ toast('이미 납부로 계산된 달입니다'); return; }
+    askConfirm(dO.name + ' 님 ' + mo + '월 회비', won(mm.due || dO.monthly_fee) + '원을 납부로 처리하고 금전출납부에 넣을까요?', '납부', function(){
+      api('dues_pay', { member_id: dO.member_id, month: mo });
+    });
+    return;
+  }
+  if(act === 'duesPayAll'){
+    var o2 = duesOf(M.memberId);
+    if(!o2) return;
+    var mons = [];
+    for(var q = 0; q < o2.months.length; q++){ if(o2.months[q].view === 'unpaid') mons.push(o2.months[q].m); }
+    if(!mons.length){ toast('미납한 달이 없습니다'); return; }
+    if(!guard()) return;
+    askConfirm('미납 ' + mons.length + '개월 납부', o2.name + ' 님의 ' + mons.join('·') + '월 회비를 한 번에 납부로 넣습니다. 장부에도 같이 기장됩니다.', '납부', function(){
+      var ch = Promise.resolve();
+      mons.forEach(function(x){ ch = ch.then(function(){ return api('dues_pay', { member_id: o2.member_id, month: x }); }); });
+      ch.then(function(){ toast('납부 처리했습니다'); });
+    });
+    return;
+  }
+  if(act === 'ledgerNew'){
+    if(!canEdit()){ openPin(function(){ openModal({ type: 'ledgerForm', kind: 'out' }); }); return; }
+    openModal({ type: 'ledgerForm', kind: 'out' });
+    return;
+  }
+  if(act === 'donationNew'){
+    if(!canEdit()){ openPin(function(){ openModal({ type: 'ledgerForm', kind: 'in', account: '찬조금' }); }); return; }
+    openModal({ type: 'ledgerForm', kind: 'in', account: '찬조금' });
+    return;
+  }
+  if(act === 'ledgerView'){
+    var lid = parseInt(el.getAttribute('data-id'), 10);
+    var lrow = null, LR = S.ledger.rows || [];
+    for(var z = 0; z < LR.length; z++){ if(LR[z].id === lid) lrow = LR[z]; }
+    if(!lrow) return;
+    openModal({ type: 'ledgerView', id: lid, hasReceipt: !!lrow.has_receipt });
+    return;
+  }
+  if(act === 'ledgerEdit'){
+    var ed = null, LL = S.ledger.rows || [];
+    for(var z2 = 0; z2 < LL.length; z2++){ if(LL[z2].id === M.id) ed = LL[z2]; }
+    if(!ed) return;
+    M = null;
+    openModal({ type: 'ledgerForm', id: ed.id, kind: ed.kind, account: ed.account, date: ed.date,
+      descr: ed.descr, amount: String(ed.amount), note: ed.note || '', author: ed.author || '' });
+    return;
+  }
+  if(act === 'lfKind'){
+    syncLedgerForm();
+    var k2 = el.getAttribute('data-f');
+    if(M.form.kind !== k2){ M.form.kind = k2; M.form.account = ''; }
+    renderModal();
+    return;
+  }
+  if(act === 'ledgerSave'){
+    if(!guard()) return;
+    syncLedgerForm();
+    var f2 = M.form;
+    if(!f2.descr){ toast('내역을 적어 주세요'); var de = byId('lfDescr'); if(de) de.focus(); return; }
+    var amt = parseInt(f2.amount, 10);
+    if(!amt || amt <= 0){ toast('금액을 넣어 주세요'); var ae = byId('lfAmt'); if(ae) ae.focus(); return; }
+    var body = { date: f2.date, kind: f2.kind, account: f2.account, descr: f2.descr, amount: amt, note: f2.note, author: f2.author || '', member_name: '' };
+    if(M.image) body.receipt = M.image;
+    if(f2.id){ body.id = f2.id; closeModal(); api('ledger_update', body); }
+    else { closeModal(); api('ledger_add', body); }
+    return;
+  }
+  if(act === 'ledgerDel'){
+    if(!guard()) return;
+    var did2 = M.id;
+    askConfirm('장부 줄을 지울까요?', '이 줄을 지우면 잔액이 함께 바뀝니다. 회비 납부로 만든 줄이면 납부도 취소됩니다.', '지우기', function(){
+      api('ledger_delete', { id: did2 }).then(function(){ closeModal(); });
+    }, true);
+    return;
+  }
+  if(act === 'maintNew'){ openModal({ type: 'maintForm' }); return; }
+  if(act === 'maintSave'){
+    var mt = byId('mfTitle'), mn = byId('mfNote'), mw = byId('mfWho');
+    var title = mt ? mt.value.replace(/^\s+|\s+$/g, '') : '';
+    if(!title){ toast('한 줄 요약을 적어 주세요'); if(mt) mt.focus(); return; }
+    var mb2 = { title: title, note: mn ? mn.value : '', author: mw ? mw.value : '' };
+    if(M.photo) mb2.photo = M.photo;
+    closeModal();
+    api('maint_add', mb2);
+    return;
+  }
+  if(act === 'maintView'){
+    var mrow = null, MR = S.maint || [];
+    for(var y2 = 0; y2 < MR.length; y2++){ if(MR[y2].id === parseInt(el.getAttribute('data-id'), 10)) mrow = MR[y2]; }
+    if(!mrow) return;
+    openModal({ type: 'maintView', id: mrow.id, hasPhoto: !!mrow.has_photo });
+    return;
+  }
+  if(act === 'maintDone'){
+    if(!guard()) return;
+    var cur2 = null, M2 = S.maint || [];
+    for(var y3 = 0; y3 < M2.length; y3++){ if(M2[y3].id === M.id) cur2 = M2[y3]; }
+    api('maint_done', { id: M.id, done: !(cur2 && cur2.status === 'done') });
+    return;
+  }
+  if(act === 'maintDel'){
+    if(!guard()) return;
+    var mid3 = M.id;
+    askConfirm('보수 요청을 지울까요?', '남긴 내용과 사진이 함께 지워집니다.', '지우기', function(){
+      api('maint_delete', { id: mid3 }).then(function(){ closeModal(); });
+    }, true);
+    return;
+  }
+  if(act === 'docNew'){
+    if(!canEdit()){ openPin(function(){ openModal({ type: 'docForm' }); }); return; }
+    openModal({ type: 'docForm' });
+    return;
+  }
+  if(act === 'docView'){
+    var dvid = parseInt(el.getAttribute('data-id'), 10);
+    openModal({ type: 'docView' });
+    fetch(API, { method: 'POST', headers: headers(), body: JSON.stringify({ action: 'doc_get', id: dvid }) })
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if(j && j.ok && j.doc){ M = { type: 'docView', doc: j.doc }; renderModal(); }
+        else { toast((j && j.error) || '문서를 열지 못했습니다'); closeModal(); }
+      })
+      .catch(function(){ toast('연결이 잠시 끊겼습니다'); closeModal(); });
+    return;
+  }
+  if(act === 'docEdit'){
+    if(!guard()) return;
+    var dd2 = M.doc;
+    openModal({ type: 'docForm', doc: { id: dd2.id, category: dd2.category, title: dd2.title, body: dd2.body } });
+    return;
+  }
+  if(act === 'docSave'){
+    if(!guard()) return;
+    var dc = byId('dfCat'), dt = byId('dfTitle'), db = byId('dfBody');
+    var t2 = dt ? dt.value.replace(/^\s+|\s+$/g, '') : '';
+    if(!t2){ toast('제목을 적어 주세요'); if(dt) dt.focus(); return; }
+    var payload = { category: dc ? dc.value : '기타', title: t2, body: db ? db.value : '' };
+    if(M.doc && M.doc.id) payload.id = M.doc.id;
+    closeModal();
+    api('doc_save', payload);
+    return;
+  }
+  if(act === 'docDel'){
+    if(!guard()) return;
+    var dd3 = M.doc && M.doc.id ? M.doc.id : null;
+    if(!dd3) return;
+    askConfirm('문서를 지울까요?', '지운 문서는 되돌릴 수 없습니다.', '지우기', function(){
+      api('doc_delete', { id: dd3 }).then(function(){ closeModal(); });
+    }, true);
+    return;
+  }
+  if(act === 'docPrint'){
+    document.body.classList.add('docprint');
+    window.print();
+    setTimeout(function(){ document.body.classList.remove('docprint'); }, 900);
+    return;
+  }
+  if(act === 'rsvp'){ openModal({ type: 'rsvp' }); return; }
+  if(act === 'rsvpSet'){
+    var rid = parseInt(el.getAttribute('data-id'), 10);
+    var going = false, RR = (S.rsvp && S.rsvp.rows) || [];
+    for(var w2 = 0; w2 < RR.length; w2++){ if(RR[w2].member_id === rid) going = !!RR[w2].going; }
+    api('rsvp_set', { target: (S.rsvp || {}).target, member_id: rid, going: !going });
+    return;
+  }
+  if(act === 'openReport'){ S.route = 'report'; S.moneyTab = 'report'; window.scrollTo(0, 0); render(); return; }
+  if(act === 'printReport'){ window.print(); return; }
+  if(act === 'csvDues'){ csvDues(); return; }
+  if(act === 'csvLedger'){ csvLedger(); return; }
 
   /* 회원 */
   if(act === 'addMember'){
@@ -1844,6 +2860,7 @@ document.addEventListener('click', function(ev){
   /* 회차 만들기 */
   if(act === 'nmode'){ syncDraft(); M.draft.mode = el.getAttribute('data-m'); renderModal(); return; }
   if(act === 'nformat'){ syncDraft(); M.draft.format = el.getAttribute('data-f'); renderModal(); return; }
+  if(act === 'nrsvp'){ syncDraft(); M.draft.from_rsvp = el.getAttribute('data-f') === '1'; renderModal(); return; }
   if(act === 'ngames'){ syncDraft(); M.draft.games = parseInt(el.getAttribute('data-g'), 10); renderModal(); return; }
   if(act === 'ncourts'){ syncDraft(); M.draft.courts = parseInt(el.getAttribute('data-c'), 10); renderModal(); return; }
   if(act === 'createSession'){
@@ -1855,6 +2872,7 @@ document.addEventListener('click', function(ev){
       date: date, title: title, mode: dd.mode, format: dd.format, games: dd.games, courts: dd.courts,
       rule: ruleEl ? ruleEl.value : ''
     };
+    if(dd.from_rsvp) payload.from_rsvp = 1;
     closeModal();
     api('session_add', payload).then(function(j){
       if(!j) return;
@@ -2073,6 +3091,39 @@ document.addEventListener('keydown', function(ev){
   if(ev.key !== 'Enter') return;
   var t = ev.target;
   if(t && t.id === 'pinInput'){ ev.preventDefault(); login(); }
+});
+
+document.addEventListener('change', function(ev){
+  var t = ev.target;
+  if(!t || !t.id) return;
+  if(t.id === 'fDate'){
+    if(M && M.draft){
+      var tt = byId('fTitle');
+      if(tt && (!tt.value.trim() || tt.value === defaultTitle(M.draft.date))){
+        tt.value = defaultTitle(t.value);
+        M.draft.title = tt.value;
+      }
+      M.draft.date = t.value;
+    }
+    return;
+  }
+  if(t.id === 'fPhoto'){
+    handlePhoto(t.files && t.files[0], function(dataUrl){
+      if(!M || M.type !== 'ledgerForm') return;
+      M.image = dataUrl;
+      M.ocrMsg = '영수증을 읽는 중입니다…';
+      renderModal();
+      doOcr(dataUrl);
+    });
+    return;
+  }
+  if(t.id === 'mfPhoto'){
+    handlePhoto(t.files && t.files[0], function(dataUrl){
+      if(!M) return;
+      M.photo = dataUrl;
+      toast('사진을 붙였습니다. 올리기를 누르면 함께 저장됩니다.');
+    });
+  }
 });
 
 function openScore(id){
