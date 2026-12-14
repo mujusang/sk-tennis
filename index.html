@@ -1037,9 +1037,9 @@ function rsvpCard(){
     '<div class="rtop"><h3>' + esc(r.label || '다음') + ' 월례회 참석</h3>' +
       '<span class="cnt">' + (total ? ('참석 <b>' + (r.going || 0) + '</b> · 불참 ' + (r.absent || 0)) : '아직 표가 없습니다') + '</span></div>' +
     (total ? '<div class="bars"><i class="y" style="width:' + pctY + '%"></i><i class="n" style="width:' + (100 - pctY) + '%"></i></div>' : '') +
-    '<div class="spread" style="margin-top:8px"><span class="hint">' +
-      (total ? '이름을 눌러 참석·불참을 바꿀 수 있습니다.' : '참석 여부를 미리 표로 남겨 두면 대진 준비가 빨라집니다.') + '</span>' +
-      '<button class="linkbtn" data-act="rsvp">' + (total ? '내 표 남기기' : '참석 표 남기기') + '</button></div>' +
+    '<div class="spread" style="margin-top:8px;gap:10px"><span class="hint" style="min-width:0">' +
+      (total ? '이름을 눌러 참석·불참을 바꿀 수 있습니다.' : '참석 여부를 미리 남겨 두세요.') + '</span>' +
+      '<button class="linkbtn" style="white-space:nowrap;flex:0 0 auto" data-act="rsvp">' + (total ? '내 표 남기기' : '표 남기기') + '</button></div>' +
   '</div>';
 }
 
@@ -1420,8 +1420,8 @@ function sessionBody(d, fromList){
     (canEdit()
       ? '<button class="chip" data-act="sessEdit">회차 정보 수정</button><button class="chip" data-act="new">＋ 새 회차</button>'
       : '<span class="chip" data-act="sessEdit" style="opacity:.75">회차 정보</span>') +
-    '<span class="hint" style="flex:1;text-align:right">1인당 ' + (s.games || 4) + '게임 · 코트 ' + (s.courts || 1) + '면</span>' +
-  '</div>';
+  '</div>' +
+  '<p class="hint" style="margin:6px 2px 0">1인당 ' + (s.games || 4) + '게임 · 코트 ' + (s.courts || 1) + '면</p>';
 
   if(s.mode === 'cb'){ html += vsHtml(d); }
   else if(s.mode === 'kdk_ab'){ html += groupsHtml(d); }
