@@ -51,11 +51,11 @@ CARRY = {'금창렬': -200000, '김민성': -1810000, '박성준': -120000, '설
 
 # 일기장 → 총괄분석 대조 보정 (일기장에 개별 내역이 빠져 있는 금액)
 RECONCILE = [
-    ('in', '찬조금', 1037500, '총괄분석표 대조분 — 일기장에 개별 내역 없음'),
-    ('in', '기타수입', 200000, '총괄분석표 대조분 — 일기장에 개별 내역 없음'),
-    ('out', '행사준비', 357500, '총괄분석표 대조분 — 일기장에 개별 내역 없음'),
-    ('out', '회식비', 905100, '총괄분석표 대조분 — 일기장에 개별 내역 없음'),
-    ('out', '코트소모품', 28500, '총괄분석표 대조분 — 일기장에 개별 내역 없음'),
+    ('in', '찬조금', 1037500, '일기장에 개별 내역 없이 총괄분석표에만 있는 금액'),
+    ('in', '기타수입', 200000, '일기장에 개별 내역 없이 총괄분석표에만 있는 금액'),
+    ('out', '행사준비', 357500, '일기장에 개별 내역 없이 총괄분석표에만 있는 금액'),
+    ('out', '회식비', 905100, '일기장에 개별 내역 없이 총괄분석표에만 있는 금액'),
+    ('out', '코트소모품', 28500, '일기장에 개별 내역 없이 총괄분석표에만 있는 금액'),
 ]
 
 
@@ -247,7 +247,7 @@ def main():
     for kind, account, amount, note in RECONCILE:
         vals.append('({d},{k},{a},{de},{amt},null,\'\',{note},{src})'.format(
             d=q('2026-12-10'), k=q(kind), a=q(account),
-            de=q('%s 대조분' % account), amt=amount, note=q(note), src=q('reconcile')))
+            de=q('총괄분석표 대조분 · %s' % account), amt=amount, note=q(note), src=q('reconcile')))
     sql.append('insert into tennis_ledger(date,kind,account,descr,amount,member_id,note,member_name,source) values')
     sql.append(',\n'.join(vals) + ';')
 
