@@ -40,7 +40,10 @@ PIN을 잊으면 서버 관리자가 다시 정할 수 있습니다.
 
 ```
 index.html          화면 (정적 한 장, 외부 CDN 없음)
-favicon.svg
+favicon.svg         홈 화면 아이콘
+og-image.png        밴드·카톡에 링크를 붙일 때 뜨는 카드 (1200×630)
+_build/make_og.py   og-image.png 다시 만들기
+_tests/             실제 서버로 돌리는 자동 점검
 ```
 
 명단·회차·점수·통계는 서울 리전 서버(Supabase Edge Function `tennis-api`)에 있습니다.
