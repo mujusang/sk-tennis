@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1a12">
+<title>부곡 SK 테니스 · 월례회 기록장</title>
+<meta name="description" content="부곡 SK 테니스 클럽 월례회 대진·점수·순위·개인 전적을 누구나 열람하고, 회장단은 PIN으로 기록하는 공개 기록장입니다.">
+<meta property="og:title" content="부곡 SK 테니스 · 월례회 기록장">
+<meta property="og:description" content="월례회 대진표·점수·조별 순위·청백전 스코어·개인 누적 전적을 링크 하나로.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="부곡 SK 테니스">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#eef2e4;
+  --bg2:#e3e9d6;
+  --panel:#ffffff;
+  --panel2:#f5f7ee;
+  --ink:#0c2118;
+  --ink2:#4c5f53;
+  --ink3:#85958a;
+  --line:rgba(12,33,24,.11);
+  --line2:rgba(12,33,24,.06);
+  --lime:#c6e33c;
+  --lime-2:#d9f05a;
+  --lime-ink:#152207;
+  --navy:#0d2b3f;
+  --court:#2f7f5d;
+  --blue:#2b6fd0;
+  --blue-wash:#e8f0fd;
+  --white-team:#f6f7f9;
+  --danger:#bf3b28;
+  --shadow:0 1px 2px rgba(12,33,24,.05), 0 10px 24px rgba(12,33,24,.05);
+  --shadow-2:0 18px 44px rgba(12,33,24,.16);
+  --tab:rgba(255,255,255,.94);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#07120c;
+    --bg2:#0a1912;
+    --panel:#0f2118;
+    --panel2:#0c1b14;
+    --ink:#e9f2e4;
+    --ink2:#a5b8a9;
+    --ink3:#788b7f;
+    --line:rgba(233,242,228,.13);
+    --line2:rgba(233,242,228,.07);
+    --lime:#d5ef4a;
+    --lime-2:#e2f86b;
+    --lime-ink:#101c05;
+    --navy:#0a1f2d;
+    --court:#3d9a72;
+    --blue:#6fa8f5;
+    --blue-wash:#12233a;
+    --white-team:#dfe6ea;
+    --danger:#ef7d68;
+    --shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 10px 26px rgba(0,0,0,.35);
+    --shadow-2:0 24px 60px rgba(0,0,0,.55);
+    --tab:rgba(9,21,15,.94);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:
+    radial-gradient(120% 42% at 50% 0%, rgba(47,127,93,.10), transparent 70%),
+    var(--bg);
+  color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:15px;
+  line-height:1.5;
+  overflow-x:hidden;
+  min-height:100%;
+}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+h1,h2,h3,h4,p{margin:0}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.ballmark{
+  width:20px;height:20px;flex:0 0 auto;border-radius:50%;
+  background:var(--lime);
+  position:relative;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);
+}
+.ballmark::before,.ballmark::after{
+  content:"";position:absolute;top:-2px;bottom:-2px;width:12px;
+  border:1.5px solid rgba(12,33,24,.35);border-radius:50%;
+}
+.ballmark::before{left:-1px;clip-path:inset(0 0 0 55%)}
+.ballmark::after{right:-1px;clip-path:inset(0 55% 0 0)}
+.brand b{font-size:15px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topright{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.stbadge{
+  display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;
+  padding:5px 9px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--ink2);white-space:nowrap;
+}
+.stbadge.edit{background:var(--lime);color:var(--lime-ink);border-color:transparent}
+.stbadge .dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
+.tbtn{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:8px 11px;border-radius:999px;background:var(--ink);color:var(--bg);
+  font-size:12px;font-weight:700;white-space:nowrap;
+}
+@media (prefers-color-scheme: dark){ .tbtn{background:var(--lime);color:var(--lime-ink)} }
+.tbtn.ghostbtn{background:var(--panel);color:var(--ink2);border:1px solid var(--line)}
+@media (max-width:400px){
+  .brand b{font-size:13.5px}
+  .stbadge{padding:4px 7px;font-size:10px}
+  .tbtn{padding:7px 9px;font-size:11px}
+}
+
+/* ---------- layout ---------- */
+.shell{
+  max-width:760px;margin:0 auto;
+  padding:14px 14px calc(92px + env(safe-area-inset-bottom));
+}
+.shell>*{min-width:0}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow);padding:14px;
+}
+.stack{display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:8px}
+.spread{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hint{font-size:12.5px;color:var(--ink3);line-height:1.55}
+.sec-title{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:20px 2px 8px;
+}
+.sec-title h2{font-size:14.5px;letter-spacing:-.01em}
+.sec-title .sub{font-size:12px;color:var(--ink3)}
+.note .notetext{white-space:pre-line;font-size:13px;line-height:1.62;color:var(--ink2);margin-top:7px;word-break:keep-all}
+
+/* 읽기 전용 안내 띠 */
+.readbar{
+  display:flex;align-items:center;gap:8px;justify-content:space-between;
+  margin:0 0 10px;padding:9px 12px;border-radius:13px;
+  background:rgba(47,127,93,.08);border:1px solid rgba(47,127,93,.2);
+  font-size:12px;color:var(--ink2);line-height:1.45;
+}
+.readbar b{color:var(--court)}
+.readbar button{
+  font-size:11.5px;font-weight:700;color:var(--court);
+  border:1px solid rgba(47,127,93,.35);border-radius:999px;padding:5px 9px;white-space:nowrap;
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;border-radius:22px;
+  background:linear-gradient(155deg,#123a2b 0%,#0d2b3f 62%,#0a2130 100%);
+  color:#eef6e8;padding:18px 18px 16px;box-shadow:var(--shadow-2);
+}
+.hero .court{
+  position:absolute;inset:0;width:100%;height:100%;
+  color:#d5ef4a;opacity:.16;pointer-events:none;
+}
+.hero-in{position:relative}
+.hero-kick{
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+  font-size:11.5px;letter-spacing:.08em;
+  color:#cfe3c8;
+}
+.hero-kick .chipm{
+  background:rgba(213,239,74,.16);color:#dff58a;border:1px solid rgba(213,239,74,.35);
+  padding:2px 8px;border-radius:999px;letter-spacing:.04em;
+}
+.hero-kick .st{color:#a9c1b0}
+.hero-title{
+  font-size:24px;line-height:1.22;letter-spacing:-.02em;font-weight:800;
+  margin:9px 0 14px;word-break:keep-all;
+}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hero-stats>div{display:grid;gap:1px}
+.hero-stats b{font-size:25px;line-height:1;font-weight:700;color:#fff}
+.hero-stats span{font-size:11px;color:#a9c1b0;letter-spacing:.04em}
+
+.badge{
+  display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
+  padding:3px 9px;border-radius:999px;background:var(--panel2);color:var(--ink2);
+  border:1px solid var(--line);letter-spacing:.01em;
+}
+.badge.live{background:rgba(213,239,74,.18);color:var(--ink);border-color:rgba(150,180,20,.35)}
+.badge.done{background:transparent;color:var(--ink3)}
+.badge.kdk{background:rgba(47,127,93,.12);color:var(--court);border-color:rgba(47,127,93,.25)}
+.badge.cb{background:var(--blue-wash);color:var(--blue);border-color:rgba(43,111,208,.25)}
+
+/* ---------- action row ---------- */
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
+.act{
+  position:relative;
+  display:grid;justify-items:center;gap:4px;padding:10px 4px 9px;border-radius:14px;
+  background:var(--panel);border:1px solid var(--line);font-size:11.5px;color:var(--ink2);
+  box-shadow:var(--shadow);
+}
+.act i{font-style:normal;font-size:15px;line-height:1}
+.act:active{transform:translateY(1px)}
+.act.on{border-color:rgba(150,180,20,.4)}
+.act[disabled]{opacity:.42}
+.act.locked::after{
+  content:"🔒";position:absolute;top:6px;right:7px;font-size:9px;opacity:.5;line-height:1;
+}
+
+/* ---------- banner ---------- */
+.banner{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:10px;padding:10px 13px;border-radius:14px;
+  background:rgba(198,227,60,.14);border:1px dashed rgba(150,180,20,.45);
+  font-size:12.5px;color:var(--ink2);
+}
+.linkbtn{font-size:12.5px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- roster chips ---------- */
+.roster{display:flex;flex-wrap:wrap;gap:6px}
+.pchip{
+  display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;
+  background:var(--panel2);border:1px solid var(--line);font-size:12.5px;
+}
+.pchip .sd{font-size:10px;color:var(--ink3)}
+.pchip.blue{background:var(--blue-wash);border-color:rgba(43,111,208,.28);color:var(--blue);font-weight:700}
+.pchip.white{background:var(--white-team);border-color:rgba(0,0,0,.12);color:#20303a;font-weight:700}
+.pchip.a{background:rgba(198,227,60,.22);border-color:rgba(150,180,20,.4);font-weight:700}
+.pchip.b{background:rgba(47,127,93,.14);border-color:rgba(47,127,93,.3);font-weight:700;color:var(--court)}
+.gcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:360px){ .gcols{grid-template-columns:1fr} }
+.gbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:11px;box-shadow:var(--shadow)}
+.gbox h3{font-size:12px;letter-spacing:.05em;color:var(--ink3);margin-bottom:7px;text-transform:uppercase}
+
+/* ---------- vs board ---------- */
+.vs{
+  margin-top:12px;border-radius:20px;padding:16px 14px 14px;
+  background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;
+}
+.vsside{display:grid;justify-items:center;gap:2px}
+.vslab{font-size:11.5px;font-weight:800;letter-spacing:.08em}
+.vslab.blue{color:var(--blue)}
+.vslab.white{color:var(--ink2)}
+.vsnum{font-size:50px;line-height:.95;font-weight:700}
+.vsside.blue .vsnum{color:var(--blue)}
+.vssep{font-size:25px;color:var(--ink3);padding-bottom:10px}
+.vsmeta{font-size:11px;color:var(--ink3);letter-spacing:.02em}
+.vsrosters{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;border-top:1px solid var(--line2);padding-top:10px}
+.vsrosters div{font-size:12px;color:var(--ink2);line-height:1.6;word-break:keep-all}
+.vsrosters b{display:block;font-size:10.5px;letter-spacing:.08em;margin-bottom:2px}
+.vsrosters .rb{color:var(--blue)}
+.vsrosters .rw{color:var(--ink3)}
+
+/* ---------- rounds & matches ---------- */
+.rd{
+  display:flex;align-items:center;gap:9px;margin:16px 2px 7px;
+  font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);
+}
+.rd i{flex:1;height:1px;background:var(--line);display:block}
+.match{
+  display:block;width:100%;text-align:left;
+  background:var(--panel);border:1px solid var(--line);border-radius:15px;
+  padding:10px 13px 9px;margin-bottom:7px;box-shadow:var(--shadow);
+}
+.match:active{transform:translateY(1px)}
+.mr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 0}
+.mr .pl{font-size:14.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mr .sc{
+  font-size:23px;line-height:1;font-weight:700;
+  min-width:30px;text-align:right;color:var(--ink3);flex:0 0 auto;
+}
+.mr .sc.void{color:var(--ink3);opacity:.5;font-size:19px}
+.mr.win .pl{font-weight:700}
+.mr.win .sc{color:var(--lime-ink);background:var(--lime);border-radius:7px;padding:2px 8px;min-width:34px;text-align:center}
+.mt-foot{display:flex;align-items:center;justify-content:space-between;margin-top:3px}
+.drawtag{font-size:10.5px;color:var(--ink3);letter-spacing:.04em}
+
+/* ---------- table ---------- */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -2px;max-width:100%}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:340px}
+.tbl th{
+  font-size:10.5px;font-weight:600;color:var(--ink3);text-align:center;
+  padding:6px 2px;border-bottom:1px solid var(--line);letter-spacing:.02em;white-space:nowrap;
+}
+.tbl th:nth-child(2){text-align:left;padding-left:6px}
+.tbl td{
+  padding:8px 2px;text-align:center;border-bottom:1px solid var(--line2);
+  font-size:12.5px;
+}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.rkc{font-size:14px;color:var(--ink3)}
+.tbl td.nmc{
+  text-align:left;font-size:13.5px;
+  padding-left:6px;max-width:98px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.tbl td.pts{font-weight:700;color:var(--ink)}
+.tbl tr.top1 td.rkc{color:var(--ink);font-weight:700}
+.tbl tr.top1 td.nmc{font-weight:700}
+.pos{color:#2c8a5b}
+.neg{color:#b4604f}
+
+/* ---------- session list ---------- */
+.srow{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;
+  width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:12px 14px;margin-bottom:8px;box-shadow:var(--shadow);
+}
+.sdate{display:grid;justify-items:center;min-width:38px}
+.sdate b{font-size:21px;line-height:1}
+.sdate span{font-size:10px;color:var(--ink3);letter-spacing:.04em}
+.smain{min-width:0}
+.smain b{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.smain span{font-size:11.5px;color:var(--ink3)}
+.sright{display:grid;justify-items:end;gap:3px}
+
+/* ---------- people ---------- */
+.pfilter{display:flex;flex-wrap:nowrap;gap:6px;margin:2px 0 12px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.pfilter .chip{white-space:nowrap;flex:0 0 auto}
+.prow{
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;width:100%;text-align:left;
+  background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:11px 14px;
+  margin-bottom:7px;box-shadow:var(--shadow);
+}
+.prow .pn{min-width:0}
+.prow .pn b{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .pn span{font-size:11.5px;color:var(--ink3)}
+.prow .pr{display:grid;justify-items:end;gap:1px}
+.prow .pr b{font-size:21px;line-height:1;font-weight:700}
+.prow .pr span{font-size:10.5px;color:var(--ink3)}
+.pbar{height:3px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:5px}
+.pbar i{display:block;height:100%;background:var(--lime);border-radius:2px}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:12px 16px;border-radius:13px;font-size:14px;font-weight:700;
+  background:var(--panel2);border:1px solid var(--line);width:100%;
+}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:transparent}
+.btn.lime{background:var(--lime);color:var(--lime-ink);border-color:transparent}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--danger);border-color:rgba(191,59,40,.3)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.45}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);
+  font-size:13px;color:var(--ink2);white-space:nowrap;
+}
+.chip.on{background:var(--ink);color:var(--bg);border-color:transparent;font-weight:700}
+@media (prefers-color-scheme: dark){ .chip.on{background:var(--lime);color:var(--lime-ink)} }
+
+/* ---------- modal ---------- */
+.mroot{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.mroot[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:rgba(4,14,9,.52);backdrop-filter:blur(2px)}
+.sheet{
+  position:relative;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;
+  background:var(--panel);border-radius:24px 24px 0 0;
+  padding:8px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:0 -20px 60px rgba(0,0,0,.3);
+  animation:up .22s cubic-bezier(.2,.8,.3,1);
+}
+@keyframes up{from{transform:translateY(16px);opacity:.6}to{transform:none;opacity:1}}
+@media (min-width:720px){
+  .mroot{align-items:center}
+  .sheet{border-radius:24px;max-height:86vh;animation:pop .2s ease-out}
+  @keyframes pop{from{transform:scale(.97);opacity:.5}to{transform:none;opacity:1}}
+}
+.grab{width:38px;height:4px;border-radius:2px;background:var(--line);margin:4px auto 10px}
+.mtop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
+.mkick{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.mtop h3{font-size:17px;letter-spacing:-.01em;line-height:1.3;margin-top:2px;word-break:keep-all}
+.x{
+  width:30px;height:30px;flex:0 0 auto;border-radius:50%;background:var(--panel2);
+  border:1px solid var(--line);display:grid;place-items:center;font-size:14px;color:var(--ink2);
+}
+.sheet h4{font-size:12px;color:var(--ink3);letter-spacing:.02em;margin:16px 0 7px}
+.fld{display:grid;gap:5px;margin-bottom:10px}
+.fld label{font-size:11.5px;color:var(--ink3);letter-spacing:.02em}
+.inp{
+  width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);
+  background:var(--panel2);font-size:16px;color:var(--ink);
+}
+.modes{display:grid;gap:7px}
+.mode{
+  display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;
+  padding:11px 12px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);text-align:left;
+}
+.mode.on{border-color:var(--ink);background:transparent;box-shadow:0 0 0 1.5px var(--ink) inset}
+@media (prefers-color-scheme: dark){ .mode.on{box-shadow:0 0 0 1.5px var(--lime) inset;border-color:var(--lime)} }
+.mode .mk{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:var(--panel);border:1px solid var(--line);font-size:13px;font-weight:700;
+}
+.mode b{font-size:13.5px}
+.mode span{display:block;font-size:11.5px;color:var(--ink3);line-height:1.45;margin-top:1px}
+.mode.on .mk{background:var(--lime);color:var(--lime-ink);border-color:transparent;font-weight:700}
+
+/* score pad */
+.pad{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:12px 0 4px}
+.pd{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center}
+.pdname{font-size:12px;color:var(--ink2);line-height:1.35;min-height:33px;display:flex;align-items:center;justify-content:center;word-break:keep-all}
+.pdval{font-size:54px;line-height:1;font-weight:700;margin:2px 0 6px}
+.pdctl{display:flex;gap:8px;justify-content:center}
+.pdbtn{
+  width:40px;height:36px;border-radius:11px;background:var(--panel);border:1px solid var(--line);
+  font-size:19px;display:grid;place-items:center;color:var(--ink);
+}
+.pdbtn:active{background:var(--lime);color:var(--lime-ink)}
+.pdcolon{font-size:22px;color:var(--ink3)}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.pre{
+  padding:9px 4px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);
+  font-size:15px;font-weight:600;
+}
+.pre:active{background:var(--lime);color:var(--lime-ink)}
+.swap{width:100%;margin-top:7px;padding:9px;border-radius:11px;font-size:12.5px;color:var(--ink2);border:1px dashed var(--line)}
+.mfoot{display:grid;gap:8px;margin-top:14px}
+.mfoot .row{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+
+/* people / assign rows */
+.togrow{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 2px;border-bottom:1px solid var(--line2);width:100%;text-align:left;
+}
+.togrow:last-child{border-bottom:0}
+.togrow .tn{font-size:14.5px}
+.togrow .tn small{display:block;font-size:11px;color:var(--ink3)}
+.switch{width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;flex:0 0 auto;transition:background .16s}
+.switch i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .16s}
+.switch.on{background:var(--court)}
+.switch.on i{transform:translateX(18px)}
+.sw{display:inline-block;min-width:52px;text-align:center;padding:4px 8px;border-radius:8px;font-size:11.5px;font-weight:700}
+.sw.blue{background:var(--blue-wash);color:var(--blue)}
+.sw.white{background:var(--white-team);color:#20303a}
+.sw.a{background:rgba(198,227,60,.25);color:#4b5b0e}
+.sw.b{background:rgba(47,127,93,.15);color:var(--court)}
+.sw.none{background:var(--panel2);color:var(--ink3)}
+
+/* person detail */
+.bignums{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.bn{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+.bn span{font-size:10.5px;color:var(--ink3);letter-spacing:.04em;display:block}
+.bn b{font-size:29px;line-height:1.1;font-weight:700}
+.bn b small{font-size:13px;color:var(--ink3);margin-left:2px}
+.dl{display:grid;gap:0;margin-top:12px;border-top:1px solid var(--line2)}
+.dl div{display:flex;align-items:center;justify-content:space-between;padding:9px 2px;border-bottom:1px solid var(--line2);font-size:13.5px}
+.dl div b{font-size:13px;font-weight:600}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.dotres{
+  width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
+  font-size:13px;font-weight:700;background:var(--panel2);border:1px solid var(--line);color:var(--ink3);
+}
+.dotres.w{background:var(--lime);color:var(--lime-ink);border-color:transparent}
+.dotres.l{background:rgba(191,59,40,.14);color:var(--danger);border-color:transparent}
+.dotres.d{background:rgba(120,140,130,.16);color:var(--ink2);border-color:transparent}
+
+.back{display:inline-flex;align-items:center;gap:4px;margin:2px 0 10px;font-size:13px;color:var(--ink2)}
+.back:active{opacity:.6}
+
+/* empty */
+.empty{padding:44px 20px;text-align:center}
+.eball{width:56px;height:56px;border-radius:50%;background:var(--lime);margin:0 auto 16px;position:relative}
+.eball::before,.eball::after{content:"";position:absolute;top:-3px;bottom:-3px;width:32px;border:2px solid rgba(12,33,24,.25);border-radius:50%}
+.eball::before{left:-2px;clip-path:inset(0 0 0 55%)}
+.eball::after{right:-2px;clip-path:inset(0 55% 0 0)}
+.empty h2{font-size:17px;margin-bottom:6px}
+.empty p{font-size:13px;color:var(--ink3);margin-bottom:18px;line-height:1.6;word-break:keep-all}
+
+/* tabbar */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  padding:6px 8px calc(4px + env(safe-area-inset-bottom));
+  background:var(--tab);border-top:1px solid var(--line);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.tab{display:grid;justify-items:center;gap:2px;padding:7px 0 5px;color:var(--ink3);font-size:10.5px;letter-spacing:.02em}
+.tab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--ink);font-weight:700}
+.tab.on svg{stroke:var(--court)}
+@media (prefers-color-scheme: dark){ .tab.on svg{stroke:var(--lime)} }
+
+/* toast */
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(78px + env(safe-area-inset-bottom));z-index:70;
+  max-width:min(92vw,430px);padding:11px 16px;border-radius:13px;
+  background:var(--ink);color:var(--bg);font-size:13px;text-align:center;
+  box-shadow:0 12px 30px rgba(0,0,0,.28);animation:tin .18s ease-out;
+}
+@media (prefers-color-scheme: dark){ .toast{background:var(--lime);color:var(--lime-ink)} }
+@keyframes tin{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+.toast[hidden]{display:none}
+
+/* PIN */
+.pinbox{display:grid;gap:10px;margin-top:6px}
+.pininput{
+  width:100%;text-align:center;letter-spacing:.5em;font-size:26px;font-weight:700;
+  padding:14px 10px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);
+  text-indent:.5em;
+}
+.pinerr{font-size:12.5px;color:var(--danger);min-height:18px;text-align:center}
+.pinlock{display:grid;place-items:center;gap:6px;padding:6px 0 2px;text-align:center}
+.pinlock .plk{
+  width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+  background:rgba(47,127,93,.12);color:var(--court);font-size:23px;
+}
+.pinlock p{font-size:12.5px;color:var(--ink3);line-height:1.55;max-width:320px}
+
+/* footer */
+.foot{margin:26px 4px 0;text-align:center;font-size:11.5px;color:var(--ink3);line-height:1.7}
+.foot button{text-decoration:underline;text-underline-offset:3px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><span class="ballmark"></span><b id="clubName">부곡 SK 테니스</b></div>
+  <div class="topright">
+    <span class="stbadge" id="modeBadge"><span class="dot"></span>열람 중</span>
+    <button class="tbtn ghostbtn" id="authBtn" data-act="auth">회장단 로그인</button>
+  </div>
+</div>
+<main id="app" class="shell"></main>
+<nav id="tabbar" class="tabbar"></nav>
+<div id="modal" class="mroot" hidden></div>
+<div id="toast" class="toast" hidden></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ── 설정 ────────────────────────────────────────────────────────
+   앞문은 화면만 그립니다. 명단·대진·점수·통계는 전부 서울 서버
+   (Edge Function tennis-api)에 있고, 쓰기는 회장단 PIN 이 있어야만 됩니다.
+   ?api=... 로 다른 주소를 쓸 수 있습니다(검사용). */
+var API = (function(){
+  var q = location.search.replace(/^\?/, '').split('&'), i, kv;
+  for (i = 0; i < q.length; i++) {
+    kv = q[i].split('=');
+    if (kv[0] === 'api' && kv[1]) return decodeURIComponent(kv[1]);
+  }
+  return 'https://tygoqtirwodclwdnyfaw.supabase.co/functions/v1/tennis-api';
+})();
+
+var S = {
+  club_name: '부곡 SK 테니스',
+  members: [],
+  sessions: [],
+  stats: {},
+  current: null,
+  today: '',
+  route: 'today',
+  peopleFilter: 'all',
+  peopleSort: 'rate',
+  loaded: false,
+  offline: false
+};
+var A = { admin: false, pin: '', busy: false };
+var M = null;
+var toastTimer = null;
+
+/* ── util ─────────────────────────────────────────────────────── */
+function byId(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function fmtDate(d){
+  if(!d) return '';
+  var p = String(d).split('-');
+  if(p.length < 3) return d;
+  return p[0] + '.' + pad2(Number(p[1])) + '.' + pad2(Number(p[2]));
+}
+function dayOf(d){
+  var p = String(d || '').split('-');
+  return p.length === 3 ? Number(p[2]) + '일' : '';
+}
+function monthOf(d){
+  var p = String(d || '').split('-');
+  return p.length === 3 ? Number(p[1]) + '월' : '';
+}
+var WD = ['일','월','화','수','목','금','토'];
+function weekday(d){
+  if(!d) return '';
+  var t = new Date(String(d) + 'T00:00:00');
+  if(isNaN(t.getTime())) return '';
+  return WD[t.getDay()];
+}
+function todayStr(){
+  var t = new Date();
+  return t.getFullYear() + '-' + pad2(t.getMonth() + 1) + '-' + pad2(t.getDate());
+}
+function pct(v){ return (v == null) ? '–' : (Math.round(v * 10) / 10) + '%'; }
+function mins(n){
+  n = Math.max(5, Math.round(n));
+  if(n < 60) return n + '분';
+  var h = Math.floor(n / 60), m = n % 60;
+  return h + '시간' + (m ? ' ' + m + '분' : '');
+}
+
+var MODE_NAME = { kdk_all: 'KDK 통합', kdk_ab: 'KDK A·B조', cb: '청백전' };
+function modeLabel(mode, fmt){
+  if(mode === 'cb') return fmt === 'singles' ? '청백전 단식' : '청백전 복식';
+  return MODE_NAME[mode] || mode;
+}
+function modeClass(mode){ return mode === 'cb' ? 'cb' : 'kdk'; }
+function sideName(mode, side){
+  if(mode === 'kdk_ab') return side === 'A' ? 'A조' : 'B조';
+  if(mode === 'cb') return side === 'blue' ? '청팀' : '백팀';
+  return '전체';
+}
+function memberName(id){
+  for(var i = 0; i < S.members.length; i++){ if(S.members[i].id === id) return S.members[i].name; }
+  return '';
+}
+function memberById(id){
+  for(var i = 0; i < S.members.length; i++){ if(S.members[i].id === id) return S.members[i]; }
+  return null;
+}
+function nm(id, names){
+  if(id == null) return '';
+  if(names && names[String(id)]) return names[String(id)];
+  return memberName(id) || '?';
+}
+function statOf(id){ return S.stats[String(id)] || null; }
+function sess(){ return S.current; }
+
+function toast(msg){
+  var t = byId('toast');
+  t.textContent = msg;
+  t.hidden = false;
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.hidden = true; }, 2800);
+}
+
+/* ── 서버 ─────────────────────────────────────────────────────── */
+function headers(extra){
+  var h = { 'Content-Type': 'application/json' };
+  if(A.pin) h['x-tennis-pin'] = A.pin;
+  if(extra) for(var k in extra) h[k] = extra[k];
+  return h;
+}
+
+function applyState(j){
+  if(j.club_name) S.club_name = j.club_name;
+  if(j.members) S.members = j.members;
+  if(j.sessions) S.sessions = j.sessions;
+  if(j.stats) S.stats = j.stats;
+  if(Object.prototype.hasOwnProperty.call(j, 'current')) S.current = j.current;
+  if(j.today) S.today = j.today;
+  if(Array.isArray(j.sessions)) S.loaded = true;
+  S.offline = false;
+}
+
+function load(wanted, quiet){
+  var url = API + '?action=load' + (wanted ? '&session=' + wanted : '');
+  return fetch(url, { method: 'GET', cache: 'no-store' })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(!j || !j.ok){ throw new Error((j && j.error) || 'load'); }
+      applyState(j);
+      render();
+      return j;
+    })
+    .catch(function(){
+      if(!quiet){
+        toast(S.loaded ? '새로 고치지 못했습니다. 잠시 뒤 다시 해 주세요.' : '서버에 닿지 못했습니다. 잠시 뒤 다시 열어 주세요.');
+      }
+      S.offline = true;
+      render();
+      return null;
+    });
+}
+
+function api(action, data, opt){
+  opt = opt || {};
+  var body = {};
+  if(data) for(var k in data) body[k] = data[k];
+  body.action = action;
+  return fetch(API, { method: 'POST', headers: headers(), body: JSON.stringify(body) })
+    .then(function(res){
+      return res.json().then(function(j){
+        if(!res.ok || !j || !j.ok){
+          if(res.status === 401){
+            lockOut(j && j.error ? j.error : '회장단 PIN이 필요합니다.');
+            return null;
+          }
+          toast((j && j.error) ? j.error : '잠시 문제가 생겼습니다');
+          return null;
+        }
+        if(j.message) toast(j.message);
+        if(j.admin) A.admin = true;
+        applyState(j);
+        render();
+        if(M) renderModal();
+        return j;
+      });
+    })
+    .catch(function(){
+      toast('연결이 잠시 끊겼습니다. 다시 눌러 주세요');
+      return null;
+    });
+}
+
+/* ── 회장단 PIN ──────────────────────────────────────────────── */
+function lockOut(msg){
+  var after = M && M.after ? M.after : null;
+  openModal({ type: 'pin', err: msg || '회장단 전용 기능입니다.', after: after });
+}
+function openPin(after, err){
+  if(A.admin && !after){ return; }
+  openModal({ type: 'pin', err: err || '', after: after || null });
+}
+function guard(after){
+  if(A.admin){ return true; }
+  openPin(after, '회장단 전용 기능입니다. 회장단 PIN을 넣어 주세요.');
+  return false;
+}
+
+function login(){
+  var el = byId('pinInput');
+  var pin = el ? el.value.replace(/[^0-9]/g, '') : '';
+  if(pin.length < 4){ setPinErr('PIN은 숫자 4자리입니다.'); return; }
+  var btn = byId('pinGo');
+  if(btn){ btn.disabled = true; btn.textContent = '확인 중…'; }
+  fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'verify', pin: pin }) })
+    .then(function(res){ return res.json().then(function(j){ return { st: res.status, j: j }; }); })
+    .then(function(r){
+      if(r.st === 200 && r.j && r.j.ok){
+        A.admin = true;
+        A.pin = pin;
+        try { sessionStorage.setItem('skt.pin', pin); } catch(e){}
+        var after = M && M.after ? M.after : null;
+        closeModal();
+        S.route = 'today';
+        render();
+        toast('회장단으로 들어왔습니다');
+        if(after) setTimeout(function(){ after(); }, 60);
+        else load(sess() ? sess().session.id : null, true);
+        return;
+      }
+      if(btn){ btn.disabled = false; btn.textContent = '들어가기'; }
+      setPinErr((r.j && /여러 번/.test(r.j.error || '')) ? r.j.error : 'PIN이 맞지 않습니다. 다시 넣어 주세요.');
+      var i2 = byId('pinInput');
+      if(i2){ i2.value = ''; i2.focus(); }
+    })
+    .catch(function(){
+      if(btn){ btn.disabled = false; btn.textContent = '들어가기'; }
+      setPinErr('연결이 잠시 끊겼습니다.');
+    });
+}
+function setPinErr(msg){
+  var e = byId('pinErr');
+  if(e) e.textContent = msg;
+}
+function logout(){
+  A.admin = false;
+  A.pin = '';
+  try { sessionStorage.removeItem('skt.pin'); } catch(e){}
+  render();
+  toast('열람 모드로 돌아왔습니다');
+}
+
+/* ── render ──────────────────────────────────────────────────── */
+function render(){
+  byId('clubName').textContent = S.club_name || '부곡 SK 테니스';
+  var badge = byId('modeBadge');
+  badge.className = 'stbadge' + (A.admin ? ' edit' : '');
+  badge.innerHTML = '<span class="dot"></span>' + (A.admin ? '회장단 편집 중' : '열람 중');
+  var ab = byId('authBtn');
+  ab.textContent = A.admin ? '나가기' : '회장단 로그인';
+  ab.className = 'tbtn' + (A.admin ? '' : ' ghostbtn');
+
+  byId('app').innerHTML = screenHtml();
+  renderTabs();
+}
+
+var ICON = {
+  today: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M5.6 8.4c4.4.6 7.9 4.1 8.5 8.5M18.4 15.6c-4.4-.6-7.9-4.1-8.5-8.5"/></svg>',
+  history: '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18.5" cy="18" r="2.2"/></svg>',
+  people: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.7-3.6 3.6-5.6 7-5.6s6.3 2 7 5.6"/></svg>',
+  roster: '<svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.6-3.1 3-4.8 5.5-4.8s4.9 1.7 5.5 4.8"/><path d="M16.5 6.5a4 4 0 0 1 0 7M18 19c-.2-1.5-.7-2.7-1.5-3.6"/></svg>'
+};
+function renderTabs(){
+  var active = S.route === 'session' ? 'history' : S.route;
+  var tabs = [['today','오늘'],['history','기록'],['people','개인'],['roster','회원']];
+  var html = '';
+  for(var i = 0; i < tabs.length; i++){
+    var t = tabs[i];
+    html += '<button class="tab ' + (active === t[0] ? 'on' : '') + '" data-act="tab" data-tab="' + t[0] + '">' +
+      ICON[t[0]] + '<span>' + t[1] + '</span></button>';
+  }
+  byId('tabbar').innerHTML = html;
+}
+
+function screenHtml(){
+  if(!S.loaded){
+    return S.offline ? offlineHtml() : loadingHtml();
+  }
+  if(S.route === 'history') return historyHtml();
+  if(S.route === 'people') return peopleHtml();
+  if(S.route === 'roster') return rosterHtml();
+  if(S.route === 'session') return sessionScreenHtml();
+  return todayHtml();
+}
+
+function offlineHtml(){
+  return '<div class="empty"><div class="eball"></div><h2>연결이 잠시 끊겼습니다</h2>' +
+    '<p>기록은 서버에 그대로 있습니다. 잠시 뒤 다시 열어 주세요.</p>' +
+    '<button class="btn lime" data-act="retry">다시 불러오기</button></div>';
+}
+
+function loadingHtml(){
+  return '<div class="empty"><div class="eball"></div><h2>기록을 불러오는 중입니다</h2>' +
+    '<p>잠깐만 기다려 주세요.</p></div>';
+}
+
+/* ── 오늘 ────────────────────────────────────────────────────── */
+function todayHtml(){
+  var d = sess();
+  if(!d) return emptyToday();
+  return sessionBody(d, false);
+}
+function emptyToday(){
+  var canEdit = A.admin;
+  return '<div class="empty">' +
+    '<div class="eball"></div>' +
+    '<h2>아직 회차가 없습니다</h2>' +
+    '<p>' + (canEdit
+      ? '새 회차를 만들면 출석 명단과 대진, 순위표가 한 번에 준비됩니다.'
+      : '회장단이 새 회차를 열면 여기에 대진과 순위가 나타납니다.') + '</p>' +
+    '<button class="btn lime" data-act="new">새 회차 만들기</button>' +
+    '</div>';
+}
+function sessionScreenHtml(){
+  var d = sess();
+  if(!d) return '<div class="empty"><h2>회차를 찾지 못했습니다</h2>' +
+    '<p>기록 목록에서 다시 골라 주세요.</p>' +
+    '<button class="btn" data-act="tab" data-tab="history">기록으로</button></div>';
+  return '<button class="back" data-act="tab" data-tab="history">‹ 월례회 기록</button>' + sessionBody(d, true);
+}
+
+function readBar(){
+  if(A.admin) return '';
+  return '<div class="readbar"><span><b>누구나 열람</b>할 수 있습니다. 기록·수정은 회장단만 합니다.</span>' +
+    '<button data-act="auth">회장단 로그인</button></div>';
+}
+
+/* ── 회차 본문 ───────────────────────────────────────────────── */
+function sessionBody(d, fromList){
+  var s = d.session, matches = d.matches || [], entries = d.entries || [], names = d.names || {};
+  var present = [];
+  for(var i = 0; i < entries.length; i++){ if(entries[i].present) present.push(entries[i]); }
+  var done = 0;
+  for(i = 0; i < matches.length; i++){ if(matches[i].done && matches[i].s1 != null) done++; }
+  var open = s.status === 'open';
+  var lock = A.admin ? '' : ' locked';
+  var html = '';
+
+  html += fromList ? '' : readBar();
+
+  html += '<section class="hero">' + courtSvg() +
+    '<div class="hero-in">' +
+      '<div class="hero-kick">' +
+        '<span class="chipm">' + esc(modeLabel(s.mode, s.format)) + '</span>' +
+        '<span>' + fmtDate(s.date) + ' (' + weekday(s.date) + ')</span>' +
+        '<span class="st">· ' + (open ? '진행 중' : '마감') + '</span>' +
+      '</div>' +
+      '<h1 class="hero-title">' + esc(s.title) + '</h1>' +
+      '<div class="hero-stats">' +
+        '<div><b>' + present.length + '</b><span>참석</span></div>' +
+        '<div><b>' + matches.length + '</b><span>경기</span></div>' +
+        '<div><b>' + done + '</b><span>완료</span></div>' +
+        '<div><b>' + (s.courts || 1) + '</b><span>코트</span></div>' +
+      '</div>' +
+    '</div>' +
+  '</section>';
+
+  if(s.rule){
+    html += '<p class="hint" style="margin:10px 2px 0">' + esc(s.rule) + '</p>';
+  }
+  if(s.note){
+    html += '<div class="card note" style="margin-top:10px">' +
+      '<div class="spread"><b style="font-size:13px">회차 메모</b>' +
+      (A.admin ? '<button class="linkbtn" data-act="sessEdit">고치기</button>' : '') +
+      '</div>' +
+      '<p class="notetext">' + esc(s.note) + '</p></div>';
+  }
+
+  /* 회장단 동작 */
+  html += '<div class="acts">' +
+    '<button class="act' + lock + '" data-act="attend"><i>✓</i><span>출석</span></button>' +
+    '<button class="act' + lock + '" data-act="assign"' + (s.mode === 'kdk_all' ? ' disabled' : '') + '><i>⇄</i><span>' +
+      (s.mode === 'kdk_ab' ? '조 배정' : (s.mode === 'cb' ? '팀 배정' : '한 조')) + '</span></button>' +
+    '<button class="act' + lock + '" data-act="gen"><i>🎾</i><span>대진 짜기</span></button>' +
+    '<button class="act' + lock + '" data-act="toggleStatus"><i>' + (open ? '◼' : '↺') + '</i><span>' + (open ? '마감' : '다시 열기') + '</span></button>' +
+  '</div>';
+
+  html += '<div class="row" style="margin-top:8px;gap:8px">' +
+    (A.admin
+      ? '<button class="chip" data-act="sessEdit">회차 정보 수정</button><button class="chip" data-act="new">＋ 새 회차</button>'
+      : '<span class="chip" data-act="sessEdit" style="opacity:.75">회차 정보</span>') +
+    '<span class="hint" style="flex:1;text-align:right">1인당 ' + (s.games || 4) + '게임 · 코트 ' + (s.courts || 1) + '면</span>' +
+  '</div>';
+
+  if(s.mode === 'cb'){ html += vsHtml(d); }
+  else if(s.mode === 'kdk_ab'){ html += groupsHtml(d); }
+  else { html += allRosterHtml(d); }
+
+  if(matches.length){
+    html += '<div class="sec-title"><h2>대진 · 점수</h2>' +
+      '<span class="sub">' + (A.admin ? '카드를 누르면 점수 입력' : '카드를 누르면 크게 봅니다') + '</span></div>';
+    if(s.mode === 'kdk_ab'){
+      html += groupRounds(d, 'A조', 1);
+      html += groupRounds(d, 'B조', 2);
+    } else {
+      html += roundsHtml(matches, null, names, d);
+    }
+  } else {
+    html += '<div class="card" style="margin-top:12px">' +
+      '<div class="spread"><b style="font-size:14px">아직 대진이 없습니다</b></div>' +
+      '<p class="hint" style="margin-top:6px">' + (A.admin
+        ? '참석자와 조 배정을 확인한 뒤 <b>대진 짜기</b>를 누르면 라운드별로 대진이 만들어집니다.'
+        : '회장단이 대진을 짜면 여기에 라운드별로 나타납니다.') + '</p>' +
+      (A.admin ? '<button class="btn primary" style="margin-top:10px" data-act="gen">대진 짜기</button>' : '') +
+    '</div>';
+  }
+
+  var st = d.standings || {};
+  if(s.mode === 'cb'){
+    html += '<div class="sec-title"><h2>이번 회차 개인 전적</h2><span class="sub">승 3 · 무 1</span></div>' +
+      tableHtml({ table: playerTable(d) });
+  } else if(st.groups){
+    html += '<div class="sec-title"><h2>순위</h2><span class="sub">승점 · 득실차 순</span></div>';
+    for(i = 0; i < st.groups.length; i++){
+      var g = st.groups[i];
+      if(s.mode === 'kdk_ab') html += '<div class="rd" style="margin-top:12px"><span>' + g.label + '조 순위</span><i></i></div>';
+      html += tableHtml(g);
+    }
+  }
+  return html;
+}
+
+function courtSvg(){
+  return '<svg class="court" viewBox="0 0 240 140" preserveAspectRatio="none" aria-hidden="true">' +
+    '<g fill="none" stroke="currentColor" stroke-width="1.1">' +
+    '<rect x="10" y="10" width="220" height="120"/>' +
+    '<rect x="10" y="38" width="220" height="64"/>' +
+    '<line x1="10" y1="70" x2="230" y2="70"/>' +
+    '<line x1="120" y1="38" x2="120" y2="102"/>' +
+    '<line x1="70" y1="10" x2="70" y2="130"/>' +
+    '<line x1="170" y1="10" x2="170" y2="130"/>' +
+    '</g></svg>';
+}
+
+function groupsHtml(d){
+  var s = d.session, entries = d.entries || [];
+  function box(label, side){
+    var list = [], i;
+    for(i = 0; i < entries.length; i++){ if(entries[i].present && entries[i].side === side) list.push(entries[i]); }
+    var inner = '';
+    if(list.length){
+      for(i = 0; i < list.length; i++){
+        inner += '<span class="pchip ' + side.toLowerCase() + '">' + esc(nm(list[i].member_id, d.names)) + '</span>';
+      }
+    } else {
+      inner = '<span class="hint">조 배정이 필요합니다</span>';
+    }
+    return '<div class="gbox"><h3>' + label + ' · ' + list.length + '명</h3><div class="roster">' + inner + '</div></div>';
+  }
+  var un = 0, i;
+  for(i = 0; i < entries.length; i++){
+    if(entries[i].present && entries[i].side !== 'A' && entries[i].side !== 'B') un++;
+  }
+  return '<div class="gcols" style="margin-top:12px">' + box('A조', 'A') + box('B조', 'B') + '</div>' +
+    (un ? '<p class="hint" style="margin:8px 2px 0">조가 정해지지 않은 참석자 ' + un + '명이 있습니다. ' +
+      '<button class="linkbtn" data-act="assign">조 배정</button></p>' : '');
+}
+
+function allRosterHtml(d){
+  var entries = d.entries || [], out = '', i;
+  for(i = 0; i < entries.length; i++){
+    if(entries[i].present) out += '<span class="pchip">' + esc(nm(entries[i].member_id, d.names)) + '</span>';
+  }
+  var n = 0;
+  for(i = 0; i < entries.length; i++){ if(entries[i].present) n++; }
+  return '<div class="card" style="margin-top:12px">' +
+    '<div class="spread"><b style="font-size:13.5px">한 조로 진행</b><span class="hint">' + n + '명</span></div>' +
+    '<div class="roster" style="margin-top:8px">' + out + '</div></div>';
+}
+
+function vsHtml(d){
+  var t = (d.standings && d.standings.teams) || { blue: {}, white: {} };
+  var entries = d.entries || [];
+  var blue = [], white = [], un = [], i;
+  for(i = 0; i < entries.length; i++){
+    var e = entries[i];
+    if(!e.present) continue;
+    if(e.side === 'blue') blue.push(e);
+    else if(e.side === 'white') white.push(e);
+    else un.push(e);
+  }
+  function names(arr){
+    var out = [], i2;
+    for(i2 = 0; i2 < arr.length; i2++) out.push(esc(nm(arr[i2].member_id, d.names)));
+    return out.join(' · ');
+  }
+  var b = t.blue || {}, w = t.white || {};
+  return '<section class="vs">' +
+    '<div class="vsside blue"><div class="vslab blue">청팀</div><div class="vsnum">' + (b.wins || 0) + '</div>' +
+      '<div class="vsmeta">승 · 게임 ' + (b.gw || 0) + ':' + (b.gl || 0) + '</div></div>' +
+    '<div class="vssep">:</div>' +
+    '<div class="vsside"><div class="vslab white">백팀</div><div class="vsnum">' + (w.wins || 0) + '</div>' +
+      '<div class="vsmeta">승 · 게임 ' + (w.gw || 0) + ':' + (w.gl || 0) + '</div></div>' +
+    '<div class="vsrosters">' +
+      '<div><b class="rb">청팀 ' + blue.length + '명</b>' + (blue.length ? names(blue) : '팀 배정이 필요합니다') + '</div>' +
+      '<div><b class="rw">백팀 ' + white.length + '명</b>' + (white.length ? names(white) : '팀 배정이 필요합니다') + '</div>' +
+    '</div>' +
+    (un.length ? '<div class="vsrosters" style="grid-column:1/-1;border-top:0;padding-top:2px"><div>' +
+      '<button class="linkbtn" data-act="assign">팀이 정해지지 않은 ' + un.length + '명 배정하기</button></div></div>' : '') +
+  '</section>';
+}
+
+function roundsHtml(matches, groupNo, names, d){
+  var list = [], i, byRound = {}, keys = [];
+  for(i = 0; i < matches.length; i++){
+    if(groupNo == null || matches[i].group_no === groupNo) list.push(matches[i]);
+  }
+  for(i = 0; i < list.length; i++){
+    var r = list[i].round_no;
+    if(!byRound[r]){ byRound[r] = []; keys.push(r); }
+    byRound[r].push(list[i]);
+  }
+  keys.sort(function(a, b){ return a - b; });
+  var html = '';
+  for(i = 0; i < keys.length; i++){
+    var k = keys[i], cards = '', j;
+    for(j = 0; j < byRound[k].length; j++) cards += matchCard(byRound[k][j], names);
+    html += '<div class="rd"><span>' + k + '라운드</span><i></i></div>' + cards;
+  }
+  return html;
+}
+function groupRounds(d, label, gno){
+  var list = [], i;
+  for(i = 0; i < (d.matches || []).length; i++){ if(d.matches[i].group_no === gno) list.push(d.matches[i]); }
+  if(!list.length) return '';
+  var done = 0;
+  for(i = 0; i < list.length; i++){ if(list[i].done) done++; }
+  return '<div class="rd" style="margin-top:18px"><span>' + label + ' · ' + done + '/' + list.length + '</span><i></i></div>' +
+    roundsHtml(d.matches, gno, d.names, d);
+}
+
+function matchCard(m, names){
+  var done = m.done && m.s1 != null && m.s2 != null;
+  var w1 = done && m.s1 > m.s2, w2 = done && m.s2 > m.s1, dr = done && m.s1 === m.s2;
+  var t1 = m.t1b ? nm(m.t1a, names) + ' · ' + nm(m.t1b, names) : nm(m.t1a, names);
+  var t2 = m.t2b ? nm(m.t2a, names) + ' · ' + nm(m.t2b, names) : nm(m.t2a, names);
+  return '<button class="match" data-act="match" data-id="' + m.id + '">' +
+    '<div class="mr' + (w1 ? ' win' : '') + '"><span class="pl">' + esc(t1) + '</span>' +
+      '<span class="sc' + (done ? '' : ' void') + '">' + (done ? m.s1 : '–') + '</span></div>' +
+    '<div class="mr' + (w2 ? ' win' : '') + '"><span class="pl">' + esc(t2) + '</span>' +
+      '<span class="sc' + (done ? '' : ' void') + '">' + (done ? m.s2 : '–') + '</span></div>' +
+    (dr ? '<div class="mt-foot"><span class="drawtag">무승부</span><span></span></div>' : '') +
+  '</button>';
+}
+
+function tableHtml(g){
+  var rows = (g && g.table) || [];
+  if(!rows.length) return '<p class="hint" style="padding:6px 2px">참석자와 조 배정을 마치면 순위가 나옵니다.</p>';
+  var body = '';
+  for(var i = 0; i < rows.length; i++){
+    var r = rows[i];
+    body += '<tr class="' + (r.rank === 1 ? 'top1' : '') + '">' +
+      '<td class="rkc">' + r.rank + '</td>' +
+      '<td class="nmc">' + esc(r.name) + '</td>' +
+      '<td>' + r.g + '</td><td>' + r.w + '</td><td>' + r.d + '</td><td>' + r.l + '</td>' +
+      '<td class="pts">' + r.pts + '</td>' +
+      '<td class="' + (r.diff > 0 ? 'pos' : (r.diff < 0 ? 'neg' : '')) + '">' + (r.diff > 0 ? '+' : '') + r.diff + '</td>' +
+      '<td>' + (r.rate == null ? '–' : Math.round(r.rate)) + '</td>' +
+    '</tr>';
+  }
+  return '<div class="tblwrap"><table class="tbl"><thead><tr>' +
+    '<th>#</th><th>이름</th><th>경기</th><th>승</th><th>무</th><th>패</th><th>승점</th><th>득실</th><th>승률</th>' +
+    '</tr></thead><tbody>' + body + '</tbody></table></div>';
+}
+
+function playerTable(d){
+  var rows = {}, order = [], i;
+  var entries = d.entries || [];
+  for(i = 0; i < entries.length; i++){
+    var e = entries[i];
+    if(!e.present) continue;
+    rows[e.member_id] = { name: nm(e.member_id, d.names), g: 0, w: 0, d2: 0, l: 0, gw: 0, gl: 0, pts: 0, diff: 0, rank: 0 };
+    order.push(e.member_id);
+  }
+  var matches = d.matches || [];
+  for(i = 0; i < matches.length; i++){
+    var m = matches[i];
+    if(!m.done || m.s1 == null) continue;
+    var quad = [[m.t1a, m.s1, m.s2], [m.t1b, m.s1, m.s2], [m.t2a, m.s2, m.s1], [m.t2b, m.s2, m.s1]];
+    for(var q = 0; q < 4; q++){
+      var x = quad[q], r = rows[x[0]];
+      if(!r) continue;
+      r.g++; r.gw += x[1]; r.gl += x[2];
+      if(x[1] > x[2]) r.w++; else if(x[1] < x[2]) r.l++; else r.d2++;
+    }
+  }
+  var out = [];
+  for(i = 0; i < order.length; i++){
+    var row = rows[order[i]];
+    row.pts = row.w * 3 + row.d2;
+    row.diff = row.gw - row.gl;
+    row.rate = row.g ? row.w * 100 / row.g : null;
+    out.push(row);
+  }
+  out.sort(function(a, b){
+    return (b.pts - a.pts) || (b.diff - a.diff) || (b.gw - a.gw);
+  });
+  for(i = 0; i < out.length; i++){ out[i].rank = i + 1; out[i].d = out[i].d2; }
+  return out;
+}
+
+/* ── 기록 ────────────────────────────────────────────────────── */
+function historyHtml(){
+  var list = S.sessions || [];
+  if(!list.length){
+    return '<div class="empty"><div class="eball"></div><h2>기록이 없습니다</h2>' +
+      '<p>회차를 마치면 날짜별 월례회 기록이 여기에 쌓입니다.</p>' +
+      '<button class="btn lime" data-act="new">첫 회차 만들기</button></div>';
+  }
+  var totalDone = 0, i;
+  for(i = 0; i < list.length; i++) totalDone += list[i].done_count || 0;
+  var html = '<div class="sec-title" style="margin-top:4px"><h2>월례회 기록</h2>' +
+    '<span class="sub">' + list.length + '회차 · ' + totalDone + '경기' +
+    ' · <button class="linkbtn" data-act="new">새 회차</button></span></div>';
+  var currentMonth = '';
+  for(i = 0; i < list.length; i++){
+    var s = list[i];
+    var mm = monthOf(s.date);
+    if(mm !== currentMonth){
+      currentMonth = mm;
+      html += '<div class="rd" style="margin-top:14px"><span>' + s.date.slice(0, 4) + '년 ' + mm + '</span><i></i></div>';
+    }
+    var open = s.status === 'open';
+    html += '<button class="srow" data-act="open" data-id="' + s.id + '">' +
+      '<div class="sdate"><b>' + dayOf(s.date) + '</b><span>' + weekday(s.date) + '</span></div>' +
+      '<div class="smain"><b>' + esc(s.title) + '</b>' +
+        '<span>' + esc(modeLabel(s.mode, s.format)) + ' · 참석 ' + s.att_count + '명 · ' +
+        (s.match_count ? (s.done_count + '/' + s.match_count + '경기') : '대진 전') + '</span></div>' +
+      '<div class="sright"><span class="badge ' + (open ? 'live' : 'done') + '">' + (open ? '진행' : '마감') + '</span>' +
+        '</div>' +
+    '</button>';
+  }
+  return html;
+}
+
+/* ── 개인 ────────────────────────────────────────────────────── */
+function peopleHtml(){
+  var fam = S.peopleFilter;
+  var list = [], i;
+  for(i = 0; i < S.members.length; i++){
+    var m = S.members[i];
+    if(!m.active) continue;
+    var st = statOf(m.id) || {};
+    list.push({ m: m, st: st, sub: fam === 'all' ? st : (st[fam] || {}) });
+  }
+  var sort = S.peopleSort;
+  list.sort(function(a, b){
+    if(sort === 'name') return a.m.name.localeCompare(b.m.name);
+    if(sort === 'att'){
+      var x = a.st.att_rate == null ? -1 : a.st.att_rate;
+      var y = b.st.att_rate == null ? -1 : b.st.att_rate;
+      return y - x;
+    }
+    var p = a.sub.win_rate == null ? -1 : a.sub.win_rate;
+    var q = b.sub.win_rate == null ? -1 : b.sub.win_rate;
+    if(q !== p) return q - p;
+    return (b.sub.games || 0) - (a.sub.games || 0);
+  });
+
+  var html = '<div class="sec-title" style="margin-top:4px"><h2>개인 전적</h2>' +
+    '<span class="sub">출석 · 승률 누적</span></div>';
+  html += '<div class="pfilter">';
+  var f1 = [['all','전체'],['kdk','KDK'],['cb','청백전']];
+  for(i = 0; i < f1.length; i++){
+    html += '<button class="chip ' + (fam === f1[i][0] ? 'on' : '') + '" data-act="pfilter" data-f="' + f1[i][0] + '">' + f1[i][1] + '</button>';
+  }
+  var f2 = [['rate','승률순'],['att','출석순'],['name','이름순']];
+  for(i = 0; i < f2.length; i++){
+    html += '<button class="chip ' + (sort === f2[i][0] ? 'on' : '') + '" data-act="psort" data-f="' + f2[i][0] + '">' + f2[i][1] + '</button>';
+  }
+  html += '</div>';
+
+  if(!list.length) return html + '<p class="hint" style="padding:12px 4px">회원을 먼저 등록해 주세요.</p>';
+
+  for(i = 0; i < list.length; i++){
+    var o = list[i], st2 = o.st, sub = o.sub;
+    var rate = sub.win_rate;
+    var rec = (sub.wins || 0) + '승 ' + (sub.draws || 0) + '무 ' + (sub.losses || 0) + '패';
+    html += '<button class="prow" data-act="person" data-id="' + o.m.id + '">' +
+      '<div class="pn"><b>' + esc(o.m.name) + '</b>' +
+        '<span>' + rec + ' · ' + (sub.games || 0) + '경기 · 출석 ' + pct(st2.att_rate) + '</span>' +
+        '<div class="pbar"><i style="width:' + Math.max(0, Math.min(100, rate == null ? 0 : rate)) + '%"></i></div>' +
+      '</div>' +
+      '<div class="pr"><b>' + pct(rate) + '</b><span>승률</span></div>' +
+    '</button>';
+  }
+  return html;
+}
+
+/* ── 회원 ────────────────────────────────────────────────────── */
+function rosterHtml(){
+  var actives = [], hidden = [], i;
+  for(i = 0; i < S.members.length; i++){
+    (S.members[i].active ? actives : hidden).push(S.members[i]);
+  }
+  var html = '<div class="sec-title" style="margin-top:4px"><h2>회원 명단</h2>' +
+    '<span class="sub">' + actives.length + '명 사용 중</span></div>';
+
+  if(A.admin){
+    html += '<div class="card">' +
+      '<div class="spread"><b style="font-size:13.5px">회원 추가</b></div>' +
+      '<div class="row" style="margin-top:9px;gap:8px">' +
+        '<input id="newName" class="inp" placeholder="이름" style="flex:1.2" autocomplete="off">' +
+        '<input id="newNote" class="inp" placeholder="메모(선택)" style="flex:1" autocomplete="off">' +
+      '</div>' +
+      '<button class="btn primary" style="margin-top:8px" data-act="addMember">명단에 올리기</button>' +
+    '</div>';
+  } else {
+    html += readBar();
+  }
+
+  html += '<div class="card" style="margin-top:10px">';
+  if(actives.length){
+    for(i = 0; i < actives.length; i++) html += memberRow(actives[i]);
+  } else {
+    html += '<p class="hint">아직 회원이 없습니다.</p>';
+  }
+  html += '</div>';
+
+  if(hidden.length){
+    html += '<div class="sec-title"><h2>숨긴 회원</h2><span class="sub">' + hidden.length + '명</span></div>' +
+      '<div class="card">';
+    for(i = 0; i < hidden.length; i++) html += memberRow(hidden[i]);
+    html += '</div>';
+  }
+
+  if(A.admin){
+    html += '<div class="sec-title"><h2>회장단</h2></div>' +
+      '<div class="card stack">' +
+        '<button class="btn" data-act="changePin">회장단 PIN 바꾸기</button>' +
+        '<p class="hint">회장단이 바뀌면 이 자리에서 PIN을 새로 정해 주세요. PIN을 아는 사람만 기록할 수 있습니다.</p>' +
+      '</div>' +
+      '<div class="sec-title"><h2>데이터 관리</h2></div>' +
+      '<div class="card stack">' +
+        '<button class="btn danger" data-act="resetAll">처음 상태로 되돌리기</button>' +
+        '<p class="hint">되돌리면 지금 명단과 회차·점수 기록이 모두 지워지고, 창단 명단과 12-13 회차만 있는 처음 상태가 됩니다. 지우기 전에 필요한 기록은 화면을 캡처해 두세요.</p>' +
+      '</div>';
+  }
+
+  html += '<p class="foot">' + esc(S.club_name) + ' · 월례회 기록장<br>' +
+    '<button data-act="share">이 링크를 밴드·카톡방에 붙이기</button></p>';
+  return html;
+}
+
+function memberRow(m){
+  var html = '<div class="togrow">' +
+    '<div class="tn">' + esc(m.name) + (m.note ? '<small>' + esc(m.note) + '</small>' : '') + '</div>';
+  if(A.admin){
+    html += '<div class="row" style="gap:6px">' +
+      '<button class="chip" data-act="editMember" data-id="' + m.id + '">수정</button>' +
+      '<button class="chip" data-act="toggleMember" data-id="' + m.id + '">' + (m.active ? '숨김' : '되살리기') + '</button>' +
+      '<button class="chip" data-act="delMember" data-id="' + m.id + '" style="color:var(--danger)">삭제</button>' +
+    '</div>';
+  } else {
+    var st = statOf(m.id) || {};
+    html += '<span class="hint">출석 ' + (st.present || 0) + '회</span>';
+  }
+  return html + '</div>';
+}
+
+/* ── modal ───────────────────────────────────────────────────── */
+function openModal(state){ M = state; renderModal(); }
+function closeModal(){ M = null; var r = byId('modal'); r.hidden = true; r.innerHTML = ''; }
+
+function sheetWrap(inner){
+  return '<div class="scrim" data-act="mclose"></div><div class="sheet"><div class="grab"></div>' + inner + '</div>';
+}
+function renderModal(){
+  var r = byId('modal');
+  if(!M){ r.hidden = true; r.innerHTML = ''; return; }
+  r.innerHTML = sheetWrap(modalInner());
+  r.hidden = false;
+  var focusEl = byId('pinInput');
+  if(focusEl) setTimeout(function(){ focusEl.focus(); }, 120);
+}
+function modalInner(){
+  if(!M) return '';
+  if(M.type === 'pin') return pinModal();
+  if(M.type === 'new') return newSessionModal();
+  if(M.type === 'attend') return attendModal();
+  if(M.type === 'assign') return assignModal();
+  if(M.type === 'gen') return genModal();
+  if(M.type === 'score') return scoreModal();
+  if(M.type === 'person') return personModal();
+  if(M.type === 'member') return memberModal();
+  if(M.type === 'sessEdit') return sessEditModal();
+  if(M.type === 'changePin') return changePinModal();
+  if(M.type === 'confirm') return confirmInner();
+  return '';
+}
+
+/* ---- 회장단 PIN ---- */
+function pinModal(){
+  return '<div class="mtop"><div><div class="mkick">회장단</div><h3>PIN을 넣어 주세요</h3></div>' +
+    '<button class="x" data-act="mclose">✕</button></div>' +
+    '<div class="pinlock"><div class="plk">🔐</div>' +
+      '<p>' + (M.err ? esc(M.err) : '이 화면은 회장단 전용입니다.') + '<br>PIN을 넣으면 이 자리에서 바로 기록할 수 있습니다.</p></div>' +
+    '<div class="pinbox">' +
+      '<input id="pinInput" class="pininput" type="tel" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="" aria-label="회장단 PIN">' +
+      '<div class="pinerr" id="pinErr"></div>' +
+      '<button class="btn lime" id="pinGo" data-act="pinGo">들어가기</button>' +
+      '<p class="hint" style="text-align:center">PIN은 회장단이 정한 숫자입니다. 처음에는 회장단에게 받으세요.</p>' +
+    '</div>';
+}
+
+/* ---- 새 회차 ---- */
+function defaultTitle(dateStr){
+  var p = String(dateStr || todayStr()).split('-');
+  return Number(p[1]) + '월 월례회';
+}
+function syncDraft(){
+  if(!M || !M.draft) return;
+  var dEl = byId('fDate'), tEl = byId('fTitle'), rEl = byId('fRule');
+  if(dEl && dEl.value){
+    if(!tEl || M.draft.title === defaultTitle(M.draft.date)) M.draft.title = defaultTitle(dEl.value);
+    M.draft.date = dEl.value;
+  }
+  if(tEl) M.draft.title = tEl.value;
+  if(rEl) M.draft.rule = rEl.value;
+}
+
+function newSessionModal(){
+  if(!M.draft){
+    var t = S.today || todayStr();
+    M.draft = { date: t, title: defaultTitle(t), mode: 'kdk_ab', games: 4, courts: 1,
+      rule: '노애드 · 6게임 선취 (5:5 타이브레이크)', format: 'doubles' };
+  }
+  var d = M.draft;
+  var modes = [
+    ['kdk_ab', 'KDK A·B조', 'A조·B조로 나눠 각 조에서 파트너를 바꿔 가며 개인 순위를 냅니다'],
+    ['kdk_all', 'KDK 통합', '전원을 한 조로 묶어 KDK로 치고 개인 순위를 냅니다'],
+    ['cb', '청백전', '청팀 대 백팀, 팀 승수와 게임 합계로 겨룹니다']
+  ];
+  var html = '<div class="mtop"><div><div class="mkick">새 회차</div><h3>월례회를 엽니다</h3></div>' +
+    '<button class="x" data-act="mclose">✕</button></div>' +
+    '<div class="fld"><label>날짜</label><input id="fDate" type="date" class="inp" value="' + esc(d.date) + '"></div>' +
+    '<div class="fld"><label>이름</label><input id="fTitle" class="inp" value="' + esc(d.title) + '" placeholder="예) 12월 월례회"></div>' +
+    '<h4>경기 방식</h4><div class="modes">';
+  for(var i = 0; i < modes.length; i++){
+    var m = modes[i];
+    html += '<button class="mode ' + (d.mode === m[0] ? 'on' : '') + '" data-act="nmode" data-m="' + m[0] + '">' +
+      '<span class="mk">' + (m[0] === 'cb' ? 'VS' : 'K') + '</span>' +
+      '<span><b>' + m[1] + '</b><span>' + m[2] + '</span></span></button>';
+  }
+  html += '</div>';
+  if(d.mode === 'cb'){
+    html += '<h4>경기 형태</h4><div class="chips">' +
+      [['doubles','복식'],['singles','단식']].map(function(f){
+        return '<button class="chip ' + (d.format === f[0] ? 'on' : '') + '" data-act="nformat" data-f="' + f[0] + '">' + f[1] + '</button>';
+      }).join('') + '</div>';
+  }
+  html += '<h4>1인당 경기 수</h4><div class="chips">' +
+    [2,3,4].map(function(g){
+      return '<button class="chip ' + (d.games === g ? 'on' : '') + '" data-act="ngames" data-g="' + g + '">' + g + '게임</button>';
+    }).join('') + '<span class="hint" style="align-self:center;margin-left:4px">보통 4게임</span></div>' +
+    '<h4>코트 수</h4><div class="chips">' +
+    [1,2,3].map(function(c){
+      return '<button class="chip ' + (d.courts === c ? 'on' : '') + '" data-act="ncourts" data-c="' + c + '">' + c + '면</button>';
+    }).join('') + '</div>' +
+    '<div class="fld" style="margin-top:14px"><label>경기 규칙 (회차 위에 표시됩니다)</label>' +
+      '<input id="fRule" class="inp" value="' + esc(d.rule) + '"></div>' +
+    '<p class="hint" style="margin:4px 0 10px">만들면 지금 명단의 회원이 모두 참석으로 들어갑니다. 빠지는 분은 다음 화면의 <b>출석</b>에서 빼시면 됩니다.</p>' +
+    '<button class="btn lime" data-act="createSession">회차 열기</button>';
+  return html;
+}
+
+/* ---- 출석 ---- */
+function attendModal(){
+  var d = sess();
+  if(!d) return '';
+  if(!M.present){
+    M.present = {};
+    for(var i = 0; i < (d.entries || []).length; i++){
+      M.present[d.entries[i].member_id] = !!d.entries[i].present;
+    }
+  }
+  var list = [], i;
+  for(i = 0; i < S.members.length; i++){
+    if(S.members[i].active || M.present[S.members[i].id]) list.push(S.members[i]);
+  }
+  var on = 0;
+  for(i = 0; i < list.length; i++){ if(M.present[list[i].id]) on++; }
+  var html = '<div class="mtop"><div><div class="mkick">출석</div><h3>' + on + '명 참석</h3></div>' +
+    '<button class="x" data-act="mclose">✕</button></div>' +
+    '<p class="hint" style="margin-bottom:8px">이름을 눌러 참석·불참을 바꿉니다.</p>';
+  for(i = 0; i < list.length; i++){
+    var m = list[i], v = !!M.present[m.id];
+    html += '<button class="togrow" data-act="atog" data-id="' + m.id + '">' +
+      '<span class="tn">' + esc(m.name) + (m.note ? '<small>' + esc(m.note) + '</small>' : '') + '</span>' +
+      '<span class="switch ' + (v ? 'on' : '') + '"><i></i></span></button>';
+  }
+  html += '<div class="mfoot"><button class="btn primary" data-act="attendSave">저장</button></div>';
+  return html;
+}
+
+/* ---- 조/팀 배정 ---- */
+function assignModal(){
+  var d = sess();
+  if(!d) return '';
+  var s = d.session;
+  if(s.mode === 'kdk_all'){
+    return '<div class="mtop"><div><div class="mkick">배정</div><h3>한 조로 진행합니다</h3></div>' +
+      '<button class="x" data-act="mclose">✕</button></div>' +
+      '<p class="hint">KDK 통합 방식은 조를 나누지 않습니다. 회차 정보에서 방식을 바꾸면 조를 나눌 수 있습니다.</p></div>';
+  }
+  var labels = s.mode === 'kdk_ab' ? ['A', 'B'] : ['blue', 'white'];
+  var entries = [], i;
+  for(i = 0; i < (d.entries || []).length; i++){ if(d.entries[i].present) entries.push(d.entries[i]); }
+  var html = '<div class="mtop"><div><div class="mkick">' +
+    (s.mode === 'kdk_ab' ? '조 배정' : '팀 배정') + '</div><h3>이름을 눌러 편을 바꿉니다</h3></div>' +
+    '<button class="x" data-act="mclose">✕</button></div>';
+  html += '<div class="row" style="gap:8px;margin-bottom:10px">' +
+    '<button class="btn lime" data-act="autoAssign" data-m="balanced">실력 균등 배정</button>' +
+    '<button class="btn" data-act="autoAssign" data-m="random">무작위 배정</button></div>';
+  for(var L = 0; L < labels.length; L++){
+    var side = labels[L], arr = [];
+    for(i = 0; i < entries.length; i++){ if(entries[i].side === side) arr.push(entries[i]); }
+    var cls = side === 'A' ? 'a' : (side === 'B' ? 'b' : side);
+    html += '<div class="gbox" style="margin-bottom:8px"><h3>' + sideName(s.mode, side) + ' · ' + arr.length + '명' +
+      (arr.length < 4 ? ' <span style="color:var(--danger)">(4명 필요)</span>' : '') + '</h3><div class="roster">';
+    for(i = 0; i < arr.length; i++){
+      html += '<button class="pchip ' + cls + '" data-act="swapSide" data-id="' + arr[i].member_id + '">' +
+        esc(nm(arr[i].member_id, d.names)) + '</button>';
+    }
+    html += '</div></div>';
+  }
+  var un = [];
+  for(i = 0; i < entries.length; i++){
+    if(labels.indexOf(entries[i].side) < 0) un.push(entries[i]);
+  }
+  if(un.length){
+    html += '<div class="gbox"><h3>아직 정하지 않음 · ' + un.length + '명</h3><div class="roster">';
+    for(i = 0; i < un.length; i++){
+      html += '<button class="pchip" data-act="swapSide" data-id="' + un[i].member_id + '">' +
+        esc(nm(un[i].member_id, d.names)) + '</button>';
+    }
+    html += '</div></div>';
+  }
+  html += '<p class="hint" style="margin-top:10px">' +
+    (s.mode === 'kdk_ab' ? 'A조·B조에 각각 4명 이상이어야 대진을 짤 수 있습니다.'
+      : (s.format === 'singles' ? '단식은 청팀·백팀에 각각 2명 이상이면 됩니다.' : '복식은 청팀·백팀에 각각 4명 이상이 필요합니다.')) +
+    '</p>' +
+    '<div class="mfoot"><button class="btn primary" data-act="mclose">다 됐습니다</button></div>';
+  return html;
+}
+
+/* ---- 대진 짜기 ---- */
+function estimatePlan(d, g){
+  var ent = [], i;
+  for(i = 0; i < (d.entries || []).length; i++){ if(d.entries[i].present) ent.push(d.entries[i]); }
+  var s = d.session;
+  var res = { matches: 0, rounds: 1, minutes: 20 };
+  if(s.mode === 'kdk_ab'){
+    var a = 0, b = 0;
+    for(i = 0; i < ent.length; i++){ if(ent[i].side === 'A') a++; else if(ent[i].side === 'B') b++; }
+    var ma = Math.max(1, Math.round(a * g.games / 4));
+    var mb = Math.max(1, Math.round(b * g.games / 4));
+    res.matches = ma + mb;
+    res.rounds = Math.max(Math.ceil(ma / g.courts), Math.ceil(mb / g.courts));
+  } else if(s.mode === 'cb'){
+    var bl = 0, wh = 0;
+    for(i = 0; i < ent.length; i++){ if(ent[i].side === 'blue') bl++; else if(ent[i].side === 'white') wh++; }
+    res.matches = g.format === 'singles' ? Math.min(bl, wh) * g.games : Math.max(1, Math.round((bl + wh) * g.games / 4));
+    res.rounds = Math.ceil(res.matches / g.courts);
+  } else {
+    res.matches = Math.max(1, Math.round(ent.length * g.games / 4));
+    res.rounds = Math.ceil(res.matches / g.courts);
+  }
+  res.minutes = res.rounds * 20;
+  return res;
+}
+
+function genModal(){
+  var d = sess();
+  if(!d) return '';
+  var s = d.session;
+  if(!M.gen) M.gen = { games: s.games || 4, courts: s.courts || 1, format: s.format || 'doubles' };
+  var g = M.gen;
+  var plan = estimatePlan(d, g);
+  var warn = 0, i;
+  for(i = 0; i < (d.matches || []).length; i++){ if(d.matches[i].done) warn++; }
+  var genTitle = s.mode === 'cb' ? '청백전 대진을 짭니다' : (s.mode === 'kdk_ab' ? 'A·B조 대진을 짭니다' : 'KDK 대진을 짭니다');
+  var html = '<div class="mtop"><div><div class="mkick">대진</div><h3>' + genTitle + '</h3></div>' +
+    '<button class="x" data-act="mclose">✕</button></div>';
+  if(s.mode === 'kdk_ab'){
+    var a = 0, b = 0;
+    for(i = 0; i < (d.entries || []).length; i++){
+      if(!d.entries[i].present) continue;
+      if(d.entries[i].side === 'A') a++; else if(d.entries[i].side === 'B') b++;
+    }
+    html += '<p class="hint">A조 ' + a + '명 · B조 ' + b + '명 — 조마다 따로 대진을 짭니다.</p>';
+  } else if(s.mode === 'cb'){
+    var bl = 0, wh = 0;
+    for(i = 0; i < (d.entries || []).length; i++){
+      if(!d.entries[i].present) continue;
+      if(d.entries[i].side === 'blue') bl++; else if(d.entries[i].side === 'white') wh++;
+    }
+    html += '<p class="hint">청팀 ' + bl + '명 · 백팀 ' + wh + '명</p>' +
+      '<h4>경기 형태</h4><div class="chips">' +
+      [['doubles','복식'],['singles','단식']].map(function(f){
+        return '<button class="chip ' + (g.format === f[0] ? 'on' : '') + '" data-act="gformat" data-f="' + f[0] + '">' + f[1] + '</button>';
+      }).join('') + '</div>';
+  }
+  html += '<h4>1인당 경기 수</h4><div class="chips">' +
+    [2,3,4].map(function(x){
+      return '<button class="chip ' + (g.games === x ? 'on' : '') + '" data-act="ggames" data-g="' + x + '">' + x + '게임</button>';
+    }).join('') + '</div>' +
+    '<h4>코트 수</h4><div class="chips">' +
+    [1,2,3].map(function(x){
+      return '<button class="chip ' + (g.courts === x ? 'on' : '') + '" data-act="gcourts" data-c="' + x + '">' + x + '면</button>';
+    }).join('') + '</div>' +
+    '<div class="card" style="margin-top:14px;background:var(--panel2);box-shadow:none">' +
+      '<div class="spread"><span class="hint">1인당 ' + g.games + '게임 · 모두 ' + plan.matches + '경기</span>' +
+      '<span class="hint">' + plan.rounds + '라운드</span></div>' +
+      '<div class="spread" style="margin-top:4px"><span class="hint">예상 시간(경기 20분 기준)</span>' +
+      '<b style="font-size:13.5px">약 ' + mins(plan.minutes) + '</b></div></div>';
+  if(warn){
+    html += '<div class="banner" style="margin-top:10px"><span>이미 점수가 들어간 경기 <b>' + warn + '개</b>가 있습니다. 새로 짜면 그 점수는 지워집니다.</span></div>';
+  }
+  html += '<div class="mfoot"><button class="btn lime" data-act="doGenerate">대진 짜기</button></div>';
+  return html;
+}
+
+/* ---- 점수 ---- */
+function scoreModal(){
+  var m = M.match;
+  var names = (sess() || {}).names || {};
+  var t1 = m.t1b ? nm(m.t1a, names) + ' · ' + nm(m.t1b, names) : nm(m.t1a, names);
+  var t2 = m.t2b ? nm(m.t2a, names) + ' · ' + nm(m.t2b, names) : nm(m.t2a, names);
+  var s = (sess() || {}).session || { mode: 'kdk_all' };
+  var grp = '';
+  if(s.mode === 'kdk_ab') grp = ' · ' + (m.group_no === 1 ? 'A조' : 'B조');
+  var presets = [[6,0],[6,1],[6,2],[6,3],[6,4],[7,5],[7,6],[5,5]];
+  var html = '<div class="mtop"><div><div class="mkick">' + m.round_no + '라운드' + grp + '</div>' +
+    '<h3>' + esc(t1) + ' <span style="color:var(--ink3);font-size:13px">vs</span> ' + esc(t2) + '</h3></div>' +
+    '<button class="x" data-act="mclose">✕</button></div>';
+  if(!A.admin){
+    html += '<div class="pinlock"><div class="plk">🔒</div>' +
+      '<p>점수는 회장단만 넣을 수 있습니다. 회장단 PIN이 있으면 바로 입력할 수 있습니다.</p></div>' +
+      '<div class="bignums"><div class="bn"><span>' + esc(t1) + '</span><b style="font-size:24px">' + (m.s1 == null ? '–' : m.s1) + '</b></div>' +
+      '<div class="bn"><span>' + esc(t2) + '</span><b style="font-size:24px">' + (m.s2 == null ? '–' : m.s2) + '</b></div></div>' +
+      '<div class="mfoot"><button class="btn lime" data-act="askPinForScore">회장단 로그인</button></div>';
+    return html;
+  }
+  html += '<div class="pad">' +
+      '<div class="pd"><div class="pdname">' + esc(t1) + '</div><div class="pdval">' + M.s1 + '</div>' +
+        '<div class="pdctl"><button class="pdbtn" data-act="sstep" data-side="1" data-d="-1">−</button>' +
+        '<button class="pdbtn" data-act="sstep" data-side="1" data-d="1">+</button></div></div>' +
+      '<div class="pdcolon">:</div>' +
+      '<div class="pd"><div class="pdname">' + esc(t2) + '</div><div class="pdval">' + M.s2 + '</div>' +
+        '<div class="pdctl"><button class="pdbtn" data-act="sstep" data-side="2" data-d="-1">−</button>' +
+        '<button class="pdbtn" data-act="sstep" data-side="2" data-d="1">+</button></div></div>' +
+    '</div>' +
+    '<div class="presets">' + presets.map(function(p){
+      return '<button class="pre" data-act="preset" data-a="' + p[0] + '" data-b="' + p[1] + '">' + p[0] + ' : ' + p[1] + '</button>';
+    }).join('') + '</div>' +
+    '<button class="swap" data-act="sswap">↔ 좌우 바꾸기</button>' +
+    '<div class="mfoot"><div class="row">' +
+      (m.done ? '<button class="btn ghost danger" data-act="sclear">점수 지우기</button>' : '<button class="btn ghost" data-act="mclose">닫기</button>') +
+      '<button class="btn lime" data-act="ssave">저장</button>' +
+    '</div></div>';
+  return html;
+}
+
+/* ---- 개인 상세 ---- */
+function personModal(){
+  var m = memberById(M.id);
+  if(!m) return '';
+  var st = statOf(M.id) || { kdk: {}, cb: {}, recent: [] };
+  var fam = M.fam || 'all';
+  var sub = fam === 'all' ? st : (st[fam] || {});
+  var recent = [], i;
+  for(i = 0; i < (st.recent || []).length; i++){
+    var r = st.recent[i];
+    if(fam === 'all') recent.push(r);
+    else if(fam === 'cb' ? r.mode === 'cb' : r.mode !== 'cb') recent.push(r);
+  }
+  var html = '<div class="mtop"><div><div class="mkick">개인 전적</div><h3>' + esc(m.name) + '</h3></div>' +
+    '<button class="x" data-act="mclose">✕</button></div>' +
+    '<div class="pfilter" style="margin-top:2px">';
+  var fams = [['all','전체'],['kdk','KDK'],['cb','청백전']];
+  for(i = 0; i < fams.length; i++){
+    html += '<button class="chip ' + (fam === fams[i][0] ? 'on' : '') + '" data-act="pfam" data-f="' + fams[i][0] + '">' + fams[i][1] + '</button>';
+  }
+  html += '</div>' +
+    '<div class="bignums">' +
+      '<div class="bn"><span>승률</span><b>' + (sub.win_rate == null ? '–' : Math.round(sub.win_rate * 10) / 10) + (sub.win_rate == null ? '' : '<small>%</small>') + '</b></div>' +
+      '<div class="bn"><span>출석률</span><b>' + (st.att_rate == null ? '–' : Math.round(st.att_rate * 10) / 10) + (st.att_rate == null ? '' : '<small>%</small>') + '</b></div>' +
+    '</div>' +
+    '<div class="dl">' +
+      '<div><span>경기</span><b>' + (sub.games || 0) + '</b></div>' +
+      '<div><span>승 · 무 · 패</span><b>' + (sub.wins || 0) + ' · ' + (sub.draws || 0) + ' · ' + (sub.losses || 0) + '</b></div>' +
+      '<div><span>게임 득실</span><b>' + (sub.gw || 0) + ' : ' + (sub.gl || 0) + '  (' +
+        ((sub.gw || 0) - (sub.gl || 0) > 0 ? '+' : '') + ((sub.gw || 0) - (sub.gl || 0)) + ')</b></div>' +
+      '<div><span>출석</span><b>' + (st.present || 0) + ' / ' + (st.marked || 0) + '회</b></div>' +
+    '</div>' +
+    '<h4>최근 경기</h4>';
+  if(recent.length){
+    html += '<div class="dots">';
+    for(i = 0; i < recent.length; i++){
+      var rr = recent[i];
+      var c = rr.result === 'W' ? 'w' : (rr.result === 'L' ? 'l' : 'd');
+      var ch = rr.result === 'W' ? '승' : (rr.result === 'L' ? '패' : '무');
+      html += '<span class="dotres ' + c + '">' + ch + '</span>';
+    }
+    html += '</div><div class="dl" style="margin-top:8px">';
+    for(i = 0; i < recent.length; i++){
+      html += '<div><span>' + fmtDate(recent[i].date) + ' · ' + esc(modeLabel(recent[i].mode, 'doubles').replace(' 복식', '')) +
+        '</span><b>' + esc(recent[i].score) + '</b></div>';
+    }
+    html += '</div>';
+  } else {
+    html += '<p class="hint">아직 기록이 없습니다.</p>';
+  }
+  html += '<div class="mfoot"><button class="btn" data-act="mclose">닫기</button></div>';
+  return html;
+}
+
+/* ---- 회원 편집 ---- */
+function memberModal(){
+  var m = M.id ? memberById(M.id) : null;
+  return '<div class="mtop"><div><div class="mkick">회원</div><h3>' + (m ? '회원 정보' : '회원 추가') + '</h3></div>' +
+    '<button class="x" data-act="mclose">✕</button></div>' +
+    '<div class="fld"><label>이름</label><input id="mName" class="inp" value="' + esc(m ? m.name : '') + '" placeholder="이름"></div>' +
+    '<div class="fld"><label>메모</label><input id="mNote" class="inp" value="' + esc(m ? (m.note || '') : '') + '" placeholder="예) 부회장 · 3조"></div>' +
+    '<div class="mfoot"><button class="btn primary" data-act="saveMember">저장</button></div>';
+}
+
+/* ---- 회차 정보 수정 ---- */
+function sessEditModal(){
+  var d = sess();
+  if(!d) return '';
+  var s = d.session;
+  if(!M.editMode) M.editMode = s.mode;
+  if(!M.form) M.form = { date: s.date, title: s.title, rule: s.rule || '', note: s.note || '' };
+  var f = M.form;
+  var modes = [['kdk_ab', 'KDK A·B조'], ['kdk_all', 'KDK 통합'], ['cb', '청백전']];
+  var html = '<div class="mtop"><div><div class="mkick">회차</div><h3>회차 정보 수정</h3></div>' +
+    '<button class="x" data-act="mclose">✕</button></div>' +
+    '<div class="fld"><label>날짜</label><input id="sDate" type="date" class="inp" value="' + esc(f.date) + '"></div>' +
+    '<div class="fld"><label>이름</label><input id="sTitle" class="inp" value="' + esc(f.title) + '"></div>' +
+    '<h4>경기 방식</h4><div class="chips">';
+  for(var i = 0; i < modes.length; i++){
+    html += '<button class="chip ' + (M.editMode === modes[i][0] ? 'on' : '') + '" data-act="smode" data-m="' + modes[i][0] + '">' + modes[i][1] + '</button>';
+  }
+  html += '</div>' +
+    '<div class="fld" style="margin-top:12px"><label>경기 규칙</label><input id="sRule" class="inp" value="' + esc(f.rule) + '"></div>' +
+    '<div class="fld"><label>메모</label><textarea id="sNote" class="inp" rows="6" placeholder="예) 정기총회 의결 사항, 코트 문제 등">' + esc(f.note) + '</textarea></div>' +
+    '<div class="mfoot"><button class="btn primary" data-act="saveSession">저장</button>' +
+    '<button class="btn danger" data-act="askDeleteSession">이 회차 지우기</button></div>';
+  return html;
+}
+function syncSessForm(){
+  if(!M || !M.form) return;
+  var a = byId('sDate'), b = byId('sTitle'), c = byId('sRule'), e = byId('sNote');
+  if(a && a.value) M.form.date = a.value;
+  if(b) M.form.title = b.value;
+  if(c) M.form.rule = c.value;
+  if(e) M.form.note = e.value;
+}
+
+/* ---- PIN 바꾸기 ---- */
+function changePinModal(){
+  return '<div class="mtop"><div><div class="mkick">회장단</div><h3>PIN을 새로 정합니다</h3></div>' +
+    '<button class="x" data-act="mclose">✕</button></div>' +
+    '<div class="fld"><label>새 PIN (숫자 4~12자리)</label>' +
+      '<input id="np1" class="inp" type="tel" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="예) 2028"></div>' +
+    '<div class="fld"><label>한 번 더</label>' +
+      '<input id="np2" class="inp" type="tel" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="같은 숫자"></div>' +
+    '<p class="hint">바꾸면 이전 PIN은 바로 쓰이지 않습니다. 회장단 단톡방에 새 PIN을 알려 주세요.</p>' +
+    '<div class="mfoot"><button class="btn lime" data-act="savePin">바꾸기</button></div>';
+}
+
+/* ---- 확인 ---- */
+function confirmInner(){
+  return '<div class="mtop"><div><div class="mkick">확인</div><h3>' + esc(M.title) + '</h3></div></div>' +
+    '<p class="hint" style="margin:6px 0 4px">' + esc(M.body || '') + '</p>' +
+    '<div class="mfoot"><div class="row">' +
+      '<button class="btn ghost" data-act="mclose">취소</button>' +
+      '<button class="btn ' + (M.danger ? 'danger' : 'primary') + '" data-act="confirmYes">' + esc(M.yes || '확인') + '</button>' +
+    '</div></div>';
+}
+function askConfirm(title, body, yes, run, danger){
+  openModal({ type: 'confirm', title: title, body: body, yes: yes || '확인', run: run, danger: !!danger });
+}
+
+/* ── 이벤트 ──────────────────────────────────────────────────── */
+document.addEventListener('click', function(ev){
+  var el = ev.target;
+  while(el && el !== document && !(el.getAttribute && el.getAttribute('data-act'))) el = el.parentNode;
+  if(!el || el === document) return;
+  var act = el.getAttribute('data-act');
+  var d = sess();
+
+  if(act === 'mclose'){ closeModal(); return; }
+  if(act === 'retry'){ S.offline = false; render(); load(null, false); return; }
+  if(act === 'auth'){
+    if(A.admin) logout(); else openPin(null, '');
+    return;
+  }
+  if(act === 'pinGo'){ login(); return; }
+  if(act === 'share'){
+    var link = location.href.split('?')[0];
+    var done = function(){ toast('링크를 복사했습니다. 밴드·카톡방에 붙여 주세요'); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(done, function(){ prompt('이 주소를 복사해 주세요', link); });
+    } else { prompt('이 주소를 복사해 주세요', link); }
+    return;
+  }
+  if(act === 'tab'){
+    var tab = el.getAttribute('data-tab');
+    if(tab === S.route) return;
+    S.route = tab;
+    window.scrollTo(0, 0);
+    render();
+    return;
+  }
+  if(act === 'new'){ if(guard(function(){ openModal({ type: 'new' }); })) openModal({ type: 'new' }); return; }
+  if(act === 'open'){ openSession(parseInt(el.getAttribute('data-id'), 10)); return; }
+  if(act === 'pfilter'){ S.peopleFilter = el.getAttribute('data-f'); render(); return; }
+  if(act === 'psort'){ S.peopleSort = el.getAttribute('data-f'); render(); return; }
+  if(act === 'person'){ openModal({ type: 'person', id: parseInt(el.getAttribute('data-id'), 10), fam: 'all' }); return; }
+  if(act === 'pfam'){ M.fam = el.getAttribute('data-f'); renderModal(); return; }
+
+  /* 회원 */
+  if(act === 'addMember'){
+    if(!guard(function(){ S.route = 'roster'; render(); })) return;
+    var nEl = byId('newName'), noteEl = byId('newNote');
+    var name = nEl ? nEl.value.replace(/^\s+|\s+$/g, '') : '';
+    if(!name){ toast('이름을 적어 주세요'); if(nEl) nEl.focus(); return; }
+    api('member_add', { name: name, note: noteEl ? noteEl.value.replace(/^\s+|\s+$/g, '') : '', session_id: d ? d.session.id : null });
+    return;
+  }
+  if(act === 'editMember'){ if(guard()) openModal({ type: 'member', id: parseInt(el.getAttribute('data-id'), 10) }); return; }
+  if(act === 'saveMember'){
+    if(!guard()) return;
+    var mid = M && M.id ? M.id : null;
+    var nmEl = byId('mName'), ntEl = byId('mNote');
+    var nv = nmEl ? nmEl.value.replace(/^\s+|\s+$/g, '') : '';
+    if(!nv){ toast('이름을 적어 주세요'); return; }
+    var body = { name: nv, note: ntEl ? ntEl.value.replace(/^\s+|\s+$/g, '') : '', session_id: d ? d.session.id : null };
+    if(mid){ body.id = mid; api('member_update', body); } else { api('member_add', body); }
+    closeModal();
+    return;
+  }
+  if(act === 'toggleMember'){
+    var tid = parseInt(el.getAttribute('data-id'), 10);
+    var tm = memberById(tid);
+    if(!tm) return;
+    if(!guard()) return;
+    api('member_update', { id: tid, active: tm.active ? 0 : 1, session_id: d ? d.session.id : null });
+    return;
+  }
+  if(act === 'delMember'){
+    var did = parseInt(el.getAttribute('data-id'), 10);
+    var dm = memberById(did);
+    if(!guard()) return;
+    askConfirm('회원을 지울까요?', (dm ? dm.name : '') + ' 님이 명단에서 빠집니다. 지난 기록이 있으면 기록은 그대로 두고 명단에서만 숨깁니다.',
+      '지우기', function(){ api('member_delete', { id: did, session_id: d ? d.session.id : null }); }, true);
+    return;
+  }
+
+  /* 회차 만들기 */
+  if(act === 'nmode'){ syncDraft(); M.draft.mode = el.getAttribute('data-m'); renderModal(); return; }
+  if(act === 'nformat'){ syncDraft(); M.draft.format = el.getAttribute('data-f'); renderModal(); return; }
+  if(act === 'ngames'){ syncDraft(); M.draft.games = parseInt(el.getAttribute('data-g'), 10); renderModal(); return; }
+  if(act === 'ncourts'){ syncDraft(); M.draft.courts = parseInt(el.getAttribute('data-c'), 10); renderModal(); return; }
+  if(act === 'createSession'){
+    var dd = M.draft;
+    var dateEl = byId('fDate'), titleEl = byId('fTitle'), ruleEl = byId('fRule');
+    var date = dateEl && dateEl.value ? dateEl.value : todayStr();
+    var title = titleEl && titleEl.value.replace(/^\s+|\s+$/g, '') ? titleEl.value.replace(/^\s+|\s+$/g, '') : defaultTitle(date);
+    var payload = {
+      date: date, title: title, mode: dd.mode, format: dd.format, games: dd.games, courts: dd.courts,
+      rule: ruleEl ? ruleEl.value : ''
+    };
+    closeModal();
+    api('session_add', payload).then(function(j){
+      if(!j) return;
+      S.route = 'today';
+      if(j.current) { /* 이미 반영됨 */ }
+      render();
+      window.scrollTo(0, 0);
+      if(j.session_id && dd.mode !== 'kdk_all'){
+        api('assign', { id: j.session_id, method: 'balanced' });
+      }
+    });
+    return;
+  }
+
+  if(act === 'attend'){ if(guard(function(){ openModal({ type: 'attend' }); })) openModal({ type: 'attend' }); return; }
+  if(act === 'atog'){
+    var aid = parseInt(el.getAttribute('data-id'), 10);
+    M.present[aid] = !M.present[aid];
+    renderModal();
+    return;
+  }
+  if(act === 'attendSave'){
+    var p = [], a = [];
+    for(var k in M.present){
+      if(!Object.prototype.hasOwnProperty.call(M.present, k)) continue;
+      (M.present[k] ? p : a).push(parseInt(k, 10));
+    }
+    api('entries', { id: d.session.id, present: p, absent: a }).then(function(j){ if(j) closeModal(); });
+    return;
+  }
+  if(act === 'assign'){ if(guard(function(){ openModal({ type: 'assign' }); })) openModal({ type: 'assign' }); return; }
+  if(act === 'autoAssign'){
+    if(!guard()) return;
+    api('assign', { id: d.session.id, method: el.getAttribute('data-m') });
+    return;
+  }
+  if(act === 'swapSide'){
+    if(!guard()) return;
+    var sid2 = parseInt(el.getAttribute('data-id'), 10);
+    var s = d.session;
+    var labels = s.mode === 'kdk_ab' ? ['A', 'B'] : ['blue', 'white'];
+    var cur = null;
+    for(var i = 0; i < (d.entries || []).length; i++){ if(d.entries[i].member_id === sid2) cur = d.entries[i].side; }
+    var next = labels[0];
+    if(cur === labels[0]) next = labels[1];
+    else if(cur === labels[1]) next = labels[0];
+    var sides = {};
+    sides[sid2] = next;
+    api('sides', { id: s.id, sides: sides });
+    return;
+  }
+  if(act === 'gen'){ if(guard(function(){ openModal({ type: 'gen' }); })) openModal({ type: 'gen' }); return; }
+  if(act === 'ggames'){ M.gen.games = parseInt(el.getAttribute('data-g'), 10); renderModal(); return; }
+  if(act === 'gcourts'){ M.gen.courts = parseInt(el.getAttribute('data-c'), 10); renderModal(); return; }
+  if(act === 'gformat'){ M.gen.format = el.getAttribute('data-f'); renderModal(); return; }
+  if(act === 'doGenerate'){
+    if(!guard()) return;
+    var body2 = { id: d.session.id, games: M.gen.games, courts: M.gen.courts, format: M.gen.format };
+    for(var j2 = 0; j2 < (d.matches || []).length; j2++){ if(d.matches[j2].done) body2.force = true; }
+    api('generate', body2).then(function(j){ if(j) closeModal(); });
+    return;
+  }
+  if(act === 'toggleStatus'){
+    if(!guard()) return;
+    var st2 = d.session.status === 'open' ? 'closed' : 'open';
+    if(st2 === 'closed'){
+      askConfirm('회차를 마감할까요?', '순위가 확정됩니다. 마감해도 다시 열어 점수를 고칠 수 있습니다.', '마감', function(){
+        api('session_update', { id: d.session.id, status: 'closed' });
+      });
+    } else {
+      api('session_update', { id: d.session.id, status: 'open' });
+    }
+    return;
+  }
+  if(act === 'sessEdit'){
+    if(!A.admin){
+      openModal({ type: 'pin', err: '회차 정보는 회장단만 고칠 수 있습니다.', after: function(){ M = { type: 'sessEdit' }; renderModal(); } });
+      return;
+    }
+    M = { type: 'sessEdit' }; renderModal(); return;
+  }
+  if(act === 'smode'){ syncSessForm(); M.editMode = el.getAttribute('data-m'); renderModal(); return; }
+  if(act === 'saveSession'){
+    if(!guard()) return;
+    var sD = byId('sDate'), sT = byId('sTitle'), sR = byId('sRule'), sN = byId('sNote');
+    var ed = d.session.id;
+    var bodyS = {
+      id: ed,
+      date: sD && sD.value ? sD.value : d.session.date,
+      title: sT ? sT.value : d.session.title,
+      rule: sR ? sR.value : '',
+      note: sN ? sN.value : ''
+    };
+    if(M.editMode && M.editMode !== d.session.mode){
+      bodyS.mode = M.editMode;
+      askConfirm('경기 방식을 바꿀까요?', '방식을 바꾸면 지금 대진과 점수가 지워지고, 조·팀도 다시 배정해야 합니다.', '바꾸기', function(){
+        api('session_update', bodyS).then(function(j){ if(j) closeModal(); });
+      }, true);
+      return;
+    }
+    api('session_update', bodyS).then(function(j){ if(j) closeModal(); });
+    return;
+  }
+  if(act === 'askDeleteSession'){
+    if(!guard()) return;
+    askConfirm('회차를 지울까요?', '이 회차의 대진과 점수가 모두 지워집니다. 되돌릴 수 없습니다.', '지우기', function(){
+      api('session_delete', { id: d.session.id }).then(function(j){
+        if(j){ closeModal(); S.route = 'history'; load(null, true); }
+      });
+    }, true);
+    return;
+  }
+  if(act === 'resetAll'){
+    if(!guard()) return;
+    askConfirm('처음 상태로 되돌릴까요?', '회원 명단과 모든 회차·점수 기록이 지워집니다. 되돌릴 수 없습니다.', '되돌리기', function(){
+      api('reset', { scope: 'all' }).then(function(j){ if(j){ closeModal(); S.route = 'today'; render(); } });
+    }, true);
+    return;
+  }
+  if(act === 'changePin'){
+    if(!guard()) return;
+    openModal({ type: 'changePin' });
+    return;
+  }
+  if(act === 'savePin'){
+    var p1 = byId('np1'), p2 = byId('np2');
+    var v1 = p1 ? p1.value.replace(/[^0-9]/g, '') : '';
+    var v2 = p2 ? p2.value.replace(/[^0-9]/g, '') : '';
+    if(v1.length < 4){ toast('PIN은 숫자 4자리 이상입니다'); return; }
+    if(v1 !== v2){ toast('두 번 넣은 PIN이 다릅니다'); return; }
+    api('pin_change', { new_pin: v1 }).then(function(j){
+      if(!j) return;
+      A.pin = v1;
+      try { sessionStorage.setItem('skt.pin', v1); } catch(e){}
+      closeModal();
+    });
+    return;
+  }
+
+  /* 점수 */
+  if(act === 'match'){
+    var mid2 = parseInt(el.getAttribute('data-id'), 10);
+    if(!A.admin){
+      openModal({ type: 'pin', err: '점수는 회장단만 넣을 수 있습니다.', after: function(){ openScore(mid2); } });
+      return;
+    }
+    openScore(mid2);
+    return;
+  }
+  if(act === 'askPinForScore'){ openPin(function(){ if(M && M.match) openScore(M.match.id); }, ''); return; }
+  if(act === 'sstep'){
+    if(!guard()) return;
+    var side = el.getAttribute('data-side');
+    var delta = parseInt(el.getAttribute('data-d'), 10);
+    if(side === '1') M.s1 = Math.max(0, Math.min(99, M.s1 + delta));
+    else M.s2 = Math.max(0, Math.min(99, M.s2 + delta));
+    renderModal();
+    return;
+  }
+  if(act === 'preset'){
+    if(!guard()) return;
+    M.s1 = parseInt(el.getAttribute('data-a'), 10);
+    M.s2 = parseInt(el.getAttribute('data-b'), 10);
+    renderModal();
+    return;
+  }
+  if(act === 'sswap'){
+    if(!guard()) return;
+    var tmp = M.s1; M.s1 = M.s2; M.s2 = tmp; renderModal(); return;
+  }
+  if(act === 'ssave'){
+    if(!guard()) return;
+    api('score', { match_id: M.match.id, s1: M.s1, s2: M.s2 }).then(function(j){ if(j) closeModal(); });
+    return;
+  }
+  if(act === 'sclear'){
+    if(!guard()) return;
+    api('score', { match_id: M.match.id, clear: true }).then(function(j){ if(j) closeModal(); });
+    return;
+  }
+  if(act === 'confirmYes'){
+    var run = M.run;
+    closeModal();
+    if(run) run();
+    return;
+  }
+});
+
+document.addEventListener('keydown', function(ev){
+  if(ev.key !== 'Enter') return;
+  var t = ev.target;
+  if(t && t.id === 'pinInput'){ ev.preventDefault(); login(); }
+});
+
+function openScore(id){
+  var d = sess();
+  if(!d) return;
+  var m = null;
+  for(var i = 0; i < (d.matches || []).length; i++){ if(d.matches[i].id === id) m = d.matches[i]; }
+  if(!m) return;
+  openModal({ type: 'score', match: m, s1: m.s1 == null ? 0 : m.s1, s2: m.s2 == null ? 0 : m.s2 });
+}
+
+function openSession(id){
+  var url = API + '?action=session&id=' + id;
+  fetch(url, { method: 'GET', cache: 'no-store' })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(!j || !j.ok){ toast((j && j.error) || '회차를 열지 못했습니다'); return; }
+      applyState(j);
+      S.route = 'session';
+      render();
+      window.scrollTo(0, 0);
+    })
+    .catch(function(){ toast('연결이 잠시 끊겼습니다'); });
+}
+
+/* ── 시작 ────────────────────────────────────────────────────── */
+function boot(){
+  render();
+  var deep = (function(){
+    var q = location.search.replace(/^\?/, '').split('&'), i, kv;
+    for(i = 0; i < q.length; i++){
+      kv = q[i].split('=');
+      if((kv[0] === 's' || kv[0] === 'session') && /^\d+$/.test(kv[1] || '')) return Number(kv[1]);
+    }
+    return null;
+  })();
+  load(deep, false).then(function(j){
+    if(!j) return;
+    if(deep && j.current && j.current.session.id === deep) S.route = 'session';
+    render();
+    /* 이 탭에서 앞서 로그인했으면 PIN을 다시 확인한다 */
+    var saved = null;
+    try { saved = sessionStorage.getItem('skt.pin'); } catch(e){}
+    if(saved){
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'verify', pin: saved }) })
+        .then(function(r){ return r.json(); })
+        .then(function(r){
+          if(r && r.ok){ A.admin = true; A.pin = saved; render(); }
+          else { try { sessionStorage.removeItem('skt.pin'); } catch(e){} }
+        })
+        .catch(function(){});
+    }
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible'){
+      load(sess() ? sess().session.id : null, true);
+    }
+  });
+  window.addEventListener('focus', function(){ load(sess() ? sess().session.id : null, true); });
+}
+boot();
+})();
+</script>
+</body>
+</html>
