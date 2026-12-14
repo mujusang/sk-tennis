@@ -109,6 +109,7 @@ h1,h2,h3,h4,p{margin:0}
   background:var(--panel2);color:var(--ink2);white-space:nowrap;
 }
 .stbadge.edit{background:var(--lime);color:var(--lime-ink);border-color:transparent}
+.stbadge.open{background:rgba(47,127,93,.14);color:var(--court);border-color:rgba(47,127,93,.3)}
 .stbadge .dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
 .tbtn{
   display:inline-flex;align-items:center;gap:5px;
@@ -564,9 +565,13 @@ var S = {
   peopleFilter: 'all',
   peopleSort: 'rate',
   loaded: false,
-  offline: false
+  offline: false,
+  admin_mode: 'pin'
 };
 var A = { admin: false, pin: '', busy: false };
+/* admin_mode: 'open' = PIN 없이 누구나 기록, 'pin' = 회장단 PIN 필요 */
+function isOpen(){ return S.admin_mode === 'open'; }
+function canEdit(){ return isOpen() || A.admin; }
 var M = null;
 var toastTimer = null;
 
@@ -656,6 +661,7 @@ function headers(extra){
 
 function applyState(j){
   if(j.club_name) S.club_name = j.club_name;
+  if(j.admin_mode) S.admin_mode = j.admin_mode;
   if(j.members) S.members = j.members;
   if(j.sessions) S.sessions = j.sessions;
   if(j.stats) S.stats = j.stats;
@@ -721,11 +727,11 @@ function lockOut(msg){
   openModal({ type: 'pin', err: msg || '회장단 전용 기능입니다.', after: after });
 }
 function openPin(after, err){
-  if(A.admin && !after){ return; }
+  if(canEdit() && !after){ return; }
   openModal({ type: 'pin', err: err || '', after: after || null });
 }
 function guard(after){
-  if(A.admin){ return true; }
+  if(canEdit()){ return true; }
   openPin(after, '회장단 전용 기능입니다. 회장단 PIN을 넣어 주세요.');
   return false;
 }
@@ -778,11 +784,12 @@ function logout(){
 function render(){
   byId('clubName').textContent = S.club_name || '부곡 SK 테니스';
   var badge = byId('modeBadge');
-  badge.className = 'stbadge' + (A.admin ? ' edit' : '');
-  badge.innerHTML = '<span class="dot"></span>' + (A.admin ? '회장단 편집 중' : '열람 중');
+  var open = isOpen();
+  badge.className = 'stbadge' + (open ? ' open' : (A.admin ? ' edit' : ''));
+  badge.innerHTML = '<span class="dot"></span>' + (open ? '누구나 편집' : (A.admin ? '회장단 편집 중' : '열람 중'));
   var ab = byId('authBtn');
-  ab.textContent = A.admin ? '나가기' : '회장단 로그인';
-  ab.className = 'tbtn' + (A.admin ? '' : ' ghostbtn');
+  ab.textContent = open ? '🔒 잠그기' : (A.admin ? '나가기' : '회장단 로그인');
+  ab.className = 'tbtn' + (open || A.admin ? '' : ' ghostbtn');
 
   byId('app').innerHTML = screenHtml();
   renderTabs();
@@ -835,11 +842,11 @@ function todayHtml(){
   return sessionBody(d, false);
 }
 function emptyToday(){
-  var canEdit = A.admin;
+  var edit = canEdit();
   return '<div class="empty">' +
     '<div class="eball"></div>' +
     '<h2>아직 회차가 없습니다</h2>' +
-    '<p>' + (canEdit
+    '<p>' + (edit
       ? '새 회차를 만들면 출석 명단과 대진, 순위표가 한 번에 준비됩니다.'
       : '회장단이 새 회차를 열면 여기에 대진과 순위가 나타납니다.') + '</p>' +
     '<button class="btn lime" data-act="new">새 회차 만들기</button>' +
@@ -854,7 +861,7 @@ function sessionScreenHtml(){
 }
 
 function readBar(){
-  if(A.admin) return '';
+  if(canEdit()) return '';
   return '<div class="readbar"><span><b>누구나 열람</b>할 수 있습니다. 기록·수정은 회장단만 합니다.</span>' +
     '<button data-act="auth">회장단 로그인</button></div>';
 }
@@ -867,7 +874,7 @@ function sessionBody(d, fromList){
   var done = 0;
   for(i = 0; i < matches.length; i++){ if(matches[i].done && matches[i].s1 != null) done++; }
   var open = s.status === 'open';
-  var lock = A.admin ? '' : ' locked';
+  var lock = canEdit() ? '' : ' locked';
   var html = '';
 
   html += fromList ? '' : readBar();
@@ -895,7 +902,7 @@ function sessionBody(d, fromList){
   if(s.note){
     html += '<div class="card note" style="margin-top:10px">' +
       '<div class="spread"><b style="font-size:13px">회차 메모</b>' +
-      (A.admin ? '<button class="linkbtn" data-act="sessEdit">고치기</button>' : '') +
+      (canEdit() ? '<button class="linkbtn" data-act="sessEdit">고치기</button>' : '') +
       '</div>' +
       '<p class="notetext">' + esc(s.note) + '</p></div>';
   }
@@ -910,7 +917,7 @@ function sessionBody(d, fromList){
   '</div>';
 
   html += '<div class="row" style="margin-top:8px;gap:8px">' +
-    (A.admin
+    (canEdit()
       ? '<button class="chip" data-act="sessEdit">회차 정보 수정</button><button class="chip" data-act="new">＋ 새 회차</button>'
       : '<span class="chip" data-act="sessEdit" style="opacity:.75">회차 정보</span>') +
     '<span class="hint" style="flex:1;text-align:right">1인당 ' + (s.games || 4) + '게임 · 코트 ' + (s.courts || 1) + '면</span>' +
@@ -922,7 +929,7 @@ function sessionBody(d, fromList){
 
   if(matches.length){
     html += '<div class="sec-title"><h2>대진 · 점수</h2>' +
-      '<span class="sub">' + (A.admin ? '카드를 누르면 점수 입력' : '카드를 누르면 크게 봅니다') + '</span></div>';
+      '<span class="sub">' + (canEdit() ? '카드를 누르면 점수 입력' : '카드를 누르면 크게 봅니다') + '</span></div>';
     if(s.mode === 'kdk_ab'){
       html += groupRounds(d, 'A조', 1);
       html += groupRounds(d, 'B조', 2);
@@ -932,10 +939,10 @@ function sessionBody(d, fromList){
   } else {
     html += '<div class="card" style="margin-top:12px">' +
       '<div class="spread"><b style="font-size:14px">아직 대진이 없습니다</b></div>' +
-      '<p class="hint" style="margin-top:6px">' + (A.admin
+      '<p class="hint" style="margin-top:6px">' + (canEdit()
         ? '참석자와 조 배정을 확인한 뒤 <b>대진 짜기</b>를 누르면 라운드별로 대진이 만들어집니다.'
         : '회장단이 대진을 짜면 여기에 라운드별로 나타납니다.') + '</p>' +
-      (A.admin ? '<button class="btn primary" style="margin-top:10px" data-act="gen">대진 짜기</button>' : '') +
+      (canEdit() ? '<button class="btn primary" style="margin-top:10px" data-act="gen">대진 짜기</button>' : '') +
     '</div>';
   }
 
@@ -1230,7 +1237,7 @@ function rosterHtml(){
   var html = '<div class="sec-title" style="margin-top:4px"><h2>회원 명단</h2>' +
     '<span class="sub">' + actives.length + '명 사용 중</span></div>';
 
-  if(A.admin){
+  if(canEdit()){
     html += '<div class="card">' +
       '<div class="spread"><b style="font-size:13.5px">회원 추가</b></div>' +
       '<div class="row" style="margin-top:9px;gap:8px">' +
@@ -1258,10 +1265,25 @@ function rosterHtml(){
     html += '</div>';
   }
 
-  if(A.admin){
+  if(isOpen()){
+    html += '<div class="sec-title"><h2>기록 잠금</h2></div>' +
+      '<div class="card stack">' +
+        '<div class="spread"><b style="font-size:13.5px">지금은 PIN 없이 누구나 기록합니다</b></div>' +
+        '<p class="hint">회원 누구나 들어와 회차·점수를 넣을 수 있는 상태입니다. 회장단만 기록하게 하려면 PIN을 정해 잠그세요. 언제든 다시 풀 수 있습니다.</p>' +
+        '<button class="btn primary" data-act="lockOn">PIN 정하고 잠그기</button>' +
+      '</div>';
+    if(A.admin){
+      html += '<div class="sec-title"><h2>데이터 관리</h2></div>' +
+        '<div class="card stack">' +
+          '<button class="btn danger" data-act="resetAll">처음 상태로 되돌리기</button>' +
+          '<p class="hint">되돌리면 지금 명단과 회차·점수 기록이 모두 지워지고, 창단 명단과 12-13 회차만 있는 처음 상태가 됩니다. 지우기 전에 필요한 기록은 화면을 캡처해 두세요.</p>' +
+        '</div>';
+    }
+  } else if(A.admin){
     html += '<div class="sec-title"><h2>회장단</h2></div>' +
       '<div class="card stack">' +
         '<button class="btn" data-act="changePin">회장단 PIN 바꾸기</button>' +
+        '<button class="btn" data-act="unlock">잠금 풀기 (누구나 기록)</button>' +
         '<p class="hint">회장단이 바뀌면 이 자리에서 PIN을 새로 정해 주세요. PIN을 아는 사람만 기록할 수 있습니다.</p>' +
       '</div>' +
       '<div class="sec-title"><h2>데이터 관리</h2></div>' +
@@ -1279,7 +1301,7 @@ function rosterHtml(){
 function memberRow(m){
   var html = '<div class="togrow">' +
     '<div class="tn">' + esc(m.name) + (m.note ? '<small>' + esc(m.note) + '</small>' : '') + '</div>';
-  if(A.admin){
+  if(canEdit()){
     html += '<div class="row" style="gap:6px">' +
       '<button class="chip" data-act="editMember" data-id="' + m.id + '">수정</button>' +
       '<button class="chip" data-act="toggleMember" data-id="' + m.id + '">' + (m.active ? '숨김' : '되살리기') + '</button>' +
@@ -1319,6 +1341,7 @@ function modalInner(){
   if(M.type === 'member') return memberModal();
   if(M.type === 'sessEdit') return sessEditModal();
   if(M.type === 'changePin') return changePinModal();
+  if(M.type === 'lockOn') return lockOnModal();
   if(M.type === 'confirm') return confirmInner();
   return '';
 }
@@ -1568,7 +1591,7 @@ function scoreModal(){
   var html = '<div class="mtop"><div><div class="mkick">' + m.round_no + '라운드' + grp + '</div>' +
     '<h3>' + esc(t1) + ' <span style="color:var(--ink3);font-size:13px">vs</span> ' + esc(t2) + '</h3></div>' +
     '<button class="x" data-act="mclose">✕</button></div>';
-  if(!A.admin){
+  if(!canEdit()){
     html += '<div class="pinlock"><div class="plk">🔒</div>' +
       '<p>점수는 회장단만 넣을 수 있습니다. 회장단 PIN이 있으면 바로 입력할 수 있습니다.</p></div>' +
       '<div class="bignums"><div class="bn"><span>' + esc(t1) + '</span><b style="font-size:24px">' + (m.s1 == null ? '–' : m.s1) + '</b></div>' +
@@ -1705,6 +1728,20 @@ function changePinModal(){
     '<div class="mfoot"><button class="btn lime" data-act="savePin">바꾸기</button></div>';
 }
 
+/* ---- 잠그기 (PIN 정하고 회장단 전용으로) ---- */
+function lockOnModal(){
+  return '<div class="mtop"><div><div class="mkick">기록 잠금</div><h3>PIN을 정하고 잠급니다</h3></div>' +
+    '<button class="x" data-act="mclose">✕</button></div>' +
+    '<p class="hint">지금은 누구나 기록할 수 있습니다. PIN을 정하면 PIN을 아는 회장단만 회차·점수를 넣을 수 있고, 나머지는 그대로 열람할 수 있습니다.</p>' +
+    '<div class="fld" style="margin-top:12px"><label>새 PIN (숫자 4~12자리)</label>' +
+      '<input id="lp1" class="inp" type="tel" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="예) 2027"></div>' +
+    '<div class="fld"><label>한 번 더</label>' +
+      '<input id="lp2" class="inp" type="tel" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="같은 숫자"></div>' +
+    '<p class="hint">PIN을 잊으면 서버 관리자가 다시 정할 수 있습니다.</p>' +
+    '<div class="mfoot"><button class="btn lime" data-act="doLock">잠그기</button>' +
+      '<button class="btn ghost" data-act="mclose">지금은 열어 두기</button></div>';
+}
+
 /* ---- 확인 ---- */
 function confirmInner(){
   return '<div class="mtop"><div><div class="mkick">확인</div><h3>' + esc(M.title) + '</h3></div></div>' +
@@ -1729,7 +1766,9 @@ document.addEventListener('click', function(ev){
   if(act === 'mclose'){ closeModal(); return; }
   if(act === 'retry'){ S.offline = false; render(); load(null, false); return; }
   if(act === 'auth'){
-    if(A.admin) logout(); else openPin(null, '');
+    if(isOpen()) openModal({ type: 'lockOn' });
+    else if(A.admin) logout();
+    else openPin(null, '');
     return;
   }
   if(act === 'pinGo'){ login(); return; }
@@ -1883,7 +1922,7 @@ document.addEventListener('click', function(ev){
     return;
   }
   if(act === 'sessEdit'){
-    if(!A.admin){
+    if(!canEdit()){
       openModal({ type: 'pin', err: '회차 정보는 회장단만 고칠 수 있습니다.', after: function(){ M = { type: 'sessEdit' }; renderModal(); } });
       return;
     }
@@ -1927,6 +1966,32 @@ document.addEventListener('click', function(ev){
     }, true);
     return;
   }
+  if(act === 'lockOn'){
+    openModal({ type: 'lockOn' });
+    return;
+  }
+  if(act === 'doLock'){
+    var l1 = byId('lp1'), l2 = byId('lp2');
+    var w1 = l1 ? l1.value.replace(/[^0-9]/g, '') : '';
+    var w2 = l2 ? l2.value.replace(/[^0-9]/g, '') : '';
+    if(w1.length < 4){ toast('PIN은 숫자 4자리 이상입니다'); return; }
+    if(w1 !== w2){ toast('두 번 넣은 PIN이 다릅니다'); return; }
+    api('lock', { mode: 'pin', new_pin: w1 }).then(function(j){
+      if(!j) return;
+      A.admin = true;
+      A.pin = w1;
+      try { sessionStorage.setItem('skt.pin', w1); } catch(e){}
+      closeModal();
+    });
+    return;
+  }
+  if(act === 'unlock'){
+    if(!guard()) return;
+    askConfirm('잠금을 풀까요?', '풀면 PIN 없이 누구나 회차와 점수를 넣을 수 있게 됩니다. 열람은 원래 누구나 됩니다.', '풀기', function(){
+      api('lock', { mode: 'open' }).then(function(j){ if(j) A.pin = ''; });
+    });
+    return;
+  }
   if(act === 'changePin'){
     if(!guard()) return;
     openModal({ type: 'changePin' });
@@ -1950,7 +2015,7 @@ document.addEventListener('click', function(ev){
   /* 점수 */
   if(act === 'match'){
     var mid2 = parseInt(el.getAttribute('data-id'), 10);
-    if(!A.admin){
+    if(!canEdit()){
       openModal({ type: 'pin', err: '점수는 회장단만 넣을 수 있습니다.', after: function(){ openScore(mid2); } });
       return;
     }
