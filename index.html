@@ -2650,13 +2650,17 @@ document.addEventListener('click', function(ev){
     if(!canEdit()){ openPin(function(){ openModal({ type: 'dues', memberId: dO.member_id }); }, '회비 기록은 회장단만 바꿀 수 있습니다.'); return; }
     if(mm.ledger_id){
       askConfirm('납부를 취소할까요?', dO.name + ' 님 ' + mo + '월 회비 납부를 취소하고 장부 줄도 지웁니다.', '취소하기', function(){
-        api('dues_unpay', { member_id: dO.member_id, month: mo });
+        api('dues_unpay', { member_id: dO.member_id, month: mo }).then(function(j){
+          if(j && j.ok) openModal({ type: 'dues', memberId: dO.member_id });
+        });
       }, true);
       return;
     }
     if(mm.view === 'paid'){ toast('이미 납부로 계산된 달입니다'); return; }
     askConfirm(dO.name + ' 님 ' + mo + '월 회비', won(mm.due || dO.monthly_fee) + '원을 납부로 처리하고 금전출납부에 넣을까요?', '납부', function(){
-      api('dues_pay', { member_id: dO.member_id, month: mo });
+      api('dues_pay', { member_id: dO.member_id, month: mo }).then(function(j){
+        if(j && j.ok) openModal({ type: 'dues', memberId: dO.member_id });
+      });
     });
     return;
   }
@@ -2670,7 +2674,7 @@ document.addEventListener('click', function(ev){
     askConfirm('미납 ' + mons.length + '개월 납부', o2.name + ' 님의 ' + mons.join('·') + '월 회비를 한 번에 납부로 넣습니다. 장부에도 같이 기장됩니다.', '납부', function(){
       var ch = Promise.resolve();
       mons.forEach(function(x){ ch = ch.then(function(){ return api('dues_pay', { member_id: o2.member_id, month: x }); }); });
-      ch.then(function(){ toast('납부 처리했습니다'); });
+      ch.then(function(){ openModal({ type: 'dues', memberId: o2.member_id }); });
     });
     return;
   }
