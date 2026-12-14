@@ -604,7 +604,7 @@ h1,h2,h3,h4,p{margin:0}
 .cam{display:grid;place-items:center;gap:6px;padding:18px 12px;border-radius:14px;border:1.5px dashed var(--line);background:var(--panel2);text-align:center}
 .cam b{font-size:13.5px}.cam span{font-size:11.5px;color:var(--ink3)}
 .hall{display:grid;gap:8px}
-.hcard{display:grid;grid-template-columns:1fr auto;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px 12px;box-shadow:var(--shadow)}
+.hcard{display:grid;grid-template-columns:1fr auto;gap:8px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px 12px;box-shadow:var(--shadow)}
 .hcard b{display:block;font-size:13.5px}
 .hcard span{display:block;font-size:11px;color:var(--ink3);line-height:1.45;margin-top:2px;word-break:keep-all}
 .hcard .am{font-size:14px;font-weight:700;text-align:right;white-space:nowrap}
@@ -1143,6 +1143,10 @@ function moneyHall(){
     if(list[i].account === '찬조금'){ dons.push(list[i]); sd += list[i].amount; }
     else { cons.push(list[i]); sc += list[i].amount; }
   }
+  /* 합계는 장부 계정 총액(총괄분석표와 같음), 목록은 사람 이름이 붙은 줄만 */
+  var sm2 = S.ledger.summary || { income: {}, expense: {} };
+  var sdAll = (sm2.income || {})['찬조금'] || sd;
+  var scAll = (sm2.expense || {})['경조사비'] || sc;
   function cards(arr, sign){
     if(!arr.length) return '<p class="hint" style="padding:6px 2px">기록이 없습니다.</p>';
     var out = '<div class="hall">';
@@ -1155,10 +1159,11 @@ function moneyHall(){
     return out + '</div>';
   }
   return '<div class="dsum">' +
-      '<div><span>찬조금</span><b>' + won(sd) + '</b></div>' +
-      '<div><span>경조사비</span><b>' + won(sc) + '</b></div>' +
+      '<div><span>찬조금 합계</span><b>' + won(sdAll) + '</b></div>' +
+      '<div><span>경조사비 합계</span><b>' + won(scAll) + '</b></div>' +
       '<div><span>건수</span><b>' + (dons.length + cons.length) + '</b></div>' +
     '</div>' +
+    (sdAll > sd ? '<p class="hint" style="margin:6px 2px 0">찬조금 ' + won(sd) + '원은 이름별로 남아 있고, 나머지 ' + won(sdAll - sd) + '원은 일기장에 개별 기록 없이 총괄분석표에만 있는 금액입니다.</p>' : '') +
     '<div class="sec-title"><h2>찬조금 명예의 전당</h2><span class="sub">받은 찬조</span></div>' + cards(dons, '+') +
     '<div class="sec-title"><h2>경조사비</h2><span class="sub">회칙 제18조 · 20만원</span></div>' + cards(cons, '−') +
     '<button class="btn" style="margin-top:12px" data-act="donationNew">＋ 찬조·경조 등록</button>';
